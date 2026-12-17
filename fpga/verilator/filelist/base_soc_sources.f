@@ -153,4 +153,3 @@
 ../../../rtl/ip/scene_ctrl/scene_ctrl_top.sv
 
 ../../../rtl/sub_system/graph_system.sv
-

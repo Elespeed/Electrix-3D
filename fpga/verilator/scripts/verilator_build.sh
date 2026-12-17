@@ -127,7 +127,7 @@ run_logged() {
     "$@" >> "$TRANSCRIPT" 2>&1
 }
 
-if [ ! "$FILELIST_FLAG" "$FILELIST" ]; then
+if [ ! -f "$FILELIST" ]; then
     echo "%Error: filelist not found: $FILELIST" >> "$TRANSCRIPT"
     echo "VERILATOR_COMPILE_RC=99" >> "$TRANSCRIPT"
     echo "VERILATOR_RUN_RC=not_run_no_filelist" >> "$TRANSCRIPT"
