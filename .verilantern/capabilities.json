@@ -221,10 +221,10 @@
   "definition_fingerprint": "891e47e679217ae158b9582e28196406ce9e0c318ea2e0cd8fe0135f72a6eec2",
   "issues": [],
   "schema_version": 1,
-  "source_fingerprint": "905eddc493c04d718870b983c107db5102bf7d3d610e39c5572de93cdb79ef63",
+  "source_fingerprint": "d15c61fad6bc41e1c7effbfae406cb39ece798458b64ac3c06d1629ed4f3da0e",
   "task_fingerprints": {
-    "engineering-foundation/baseline-audit": "6bdf262eb03857e1005ee34f59cc20fffb002974bd39c83e47d6b98bc41bb1d6",
-    "engineering-foundation/baseline-consolidation": "98c5ecce925e7970dd31414a7bcd0473dd6561f6f1ea6df8276d47daa32cc73a",
-    "engineering-foundation/verilantern-integration": "ebc3c2f802740d149a7d048306519eb1e431d53c8fbcd9ffbd0f3a112564cdc0"
+    "engineering-foundation/baseline-audit": "5f8b5cd28c9734520d4e027af1f1b4dfbf6762c0998dd361f00134afb3e25ea7",
+    "engineering-foundation/baseline-consolidation": "802a87e06c10c51d4ce4add734108b54b714e5e08f86150aaff028a7e78bcaaf",
+    "engineering-foundation/verilantern-integration": "36810f0e63bf8122b100e01d4e18646cac36fb65f64c38e198c276c95058b880"
   }
 }
