@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "project_id": "advanced-3d-renderer",
+  "parent_id": "electrix-3d",
+  "status": "empty",
+  "healthy": true,
+  "source_fingerprint": "b8a4b69fea007c5d59b9745277c36813830c0403db851e9882ea7c22ebbb762d",
+  "summary": {
+    "total_tasks": 0,
+    "direct_tasks": 0,
+    "descendant_projects": 0,
+    "execution_counts": {},
+    "acceptance_counts": {},
+    "integration_counts": {},
+    "resource_counts": {},
+    "nodes": {
+      "total": 0,
+      "completed": 0,
+      "pending": 0,
+      "running": 0,
+      "blocked": 0,
+      "stale": 0,
+      "other": 0
+    },
+    "blocked_reasons": [],
+    "remaining_items": [],
+    "evidence_index": [],
+    "tasks": {},
+    "children": {}
+  },
+  "issues": []
+}

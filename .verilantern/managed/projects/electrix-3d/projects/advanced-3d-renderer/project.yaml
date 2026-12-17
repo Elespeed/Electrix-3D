@@ -1,0 +1,5 @@
+schema_version: 1
+kind: documentation-project
+id: advanced-3d-renderer
+title: advanced-3d-renderer
+parent_id: electrix-3d

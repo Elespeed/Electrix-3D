@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "project_id": "engineering-foundation",
+  "parent_id": "electrix-3d",
+  "task_states": [
+    "tasks/baseline-audit/state.json",
+    "tasks/baseline-consolidation/state.json",
+    "tasks/verilantern-integration/state.json"
+  ],
+  "status": "planned",
+  "healthy": true,
+  "source_fingerprint": "4527ba339e0ac3a36b92da249cf0950216df0bb4fdb4f089ee4146ce9b71e0d4",
+  "summary": {
+    "total_tasks": 3,
+    "direct_tasks": 3,
+    "descendant_projects": 0,
+    "execution_counts": {
+      "draft": 3
+    },
+    "acceptance_counts": {
+      "unknown": 3
+    },
+    "integration_counts": {
+      "unknown": 3
+    },
+    "resource_counts": {
+      "unrecorded": 3
+    },
+    "nodes": {
+      "total": 0,
+      "completed": 0,
+      "pending": 0,
+      "running": 0,
+      "blocked": 0,
+      "stale": 0,
+      "other": 0
+    },
+    "blocked_reasons": [],
+    "remaining_items": [],
+    "evidence_index": [],
+    "tasks": {
+      "baseline-audit": {
+        "title": "Task 01 — Git Baseline Audit",
+        "status": "draft",
+        "depends_on": [],
+        "execution": {
+          "status": "draft",
+          "source": "state.json",
+          "binding": "unbound"
+        },
+        "acceptance": {
+          "verdict": "unknown",
+          "gate_ids": []
+        },
+        "integration": {
+          "status": "unknown"
+        },
+        "resources": {
+          "status": "unrecorded"
+        },
+        "nodes": {
+          "total": 0,
+          "completed": 0,
+          "completed_ids": [],
+          "incomplete_ids": []
+        },
+        "blockers": [],
+        "remaining": [],
+        "evidence": [],
+        "updated_at": null,
+        "healthy": true
+      },
+      "baseline-consolidation": {
+        "title": "Task 02 — Baseline Consolidation",
+        "status": "draft",
+        "depends_on": [
+          "baseline-audit"
+        ],
+        "execution": {
+          "status": "draft",
+          "source": "state.json",
+          "binding": "unbound"
+        },
+        "acceptance": {
+          "verdict": "unknown",
+          "gate_ids": []
+        },
+        "integration": {
+          "status": "unknown"
+        },
+        "resources": {
+          "status": "unrecorded"
+        },
+        "nodes": {
+          "total": 0,
+          "completed": 0,
+          "completed_ids": [],
+          "incomplete_ids": []
+        },
+        "blockers": [],
+        "remaining": [],
+        "evidence": [],
+        "updated_at": null,
+        "healthy": true
+      },
+      "verilantern-integration": {
+        "title": "Task 03 — VeriLantern Integration",
+        "status": "draft",
+        "depends_on": [
+          "baseline-consolidation"
+        ],
+        "execution": {
+          "status": "draft",
+          "source": "state.json",
+          "binding": "unbound"
+        },
+        "acceptance": {
+          "verdict": "unknown",
+          "gate_ids": []
+        },
+        "integration": {
+          "status": "unknown"
+        },
+        "resources": {
+          "status": "unrecorded"
+        },
+        "nodes": {
+          "total": 0,
+          "completed": 0,
+          "completed_ids": [],
+          "incomplete_ids": []
+        },
+        "blockers": [],
+        "remaining": [],
+        "evidence": [],
+        "updated_at": null,
+        "healthy": true
+      }
+    },
+    "children": {}
+  },
+  "issues": []
+}

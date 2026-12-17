@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "project_id": "electrix-3d",
+  "child_projects": [
+    "projects/advanced-3d-renderer/status.json",
+    "projects/engineering-foundation/status.json",
+    "projects/frame-verification/status.json"
+  ],
+  "status": "planned",
+  "healthy": true,
+  "source_fingerprint": "aa87aac41dcf2669f700aa5423d524d9f3e177e864880a696c0a0befb5f563cf",
+  "summary": {
+    "total_tasks": 3,
+    "direct_tasks": 0,
+    "descendant_projects": 3,
+    "execution_counts": {
+      "draft": 3
+    },
+    "acceptance_counts": {
+      "unknown": 3
+    },
+    "integration_counts": {
+      "unknown": 3
+    },
+    "resource_counts": {
+      "unrecorded": 3
+    },
+    "nodes": {
+      "total": 0,
+      "completed": 0,
+      "pending": 0,
+      "running": 0,
+      "blocked": 0,
+      "stale": 0,
+      "other": 0
+    },
+    "blocked_reasons": [],
+    "remaining_items": [],
+    "evidence_index": [],
+    "tasks": {},
+    "children": {
+      "advanced-3d-renderer": {
+        "title": "advanced-3d-renderer",
+        "status": "empty",
+        "healthy": true,
+        "total_tasks": 0,
+        "execution_counts": {},
+        "acceptance_counts": {},
+        "integration_counts": {},
+        "resource_counts": {},
+        "nodes": {
+          "total": 0,
+          "completed": 0,
+          "pending": 0,
+          "running": 0,
+          "blocked": 0,
+          "stale": 0,
+          "other": 0
+        }
+      },
+      "engineering-foundation": {
+        "title": "engineering-foundation",
+        "status": "planned",
+        "healthy": true,
+        "total_tasks": 3,
+        "execution_counts": {
+          "draft": 3
+        },
+        "acceptance_counts": {
+          "unknown": 3
+        },
+        "integration_counts": {
+          "unknown": 3
+        },
+        "resource_counts": {
+          "unrecorded": 3
+        },
+        "nodes": {
+          "total": 0,
+          "completed": 0,
+          "pending": 0,
+          "running": 0,
+          "blocked": 0,
+          "stale": 0,
+          "other": 0
+        }
+      },
+      "frame-verification": {
+        "title": "frame-verification",
+        "status": "empty",
+        "healthy": true,
+        "total_tasks": 0,
+        "execution_counts": {},
+        "acceptance_counts": {},
+        "integration_counts": {},
+        "resource_counts": {},
+        "nodes": {
+          "total": 0,
+          "completed": 0,
+          "pending": 0,
+          "running": 0,
+          "blocked": 0,
+          "stale": 0,
+          "other": 0
+        }
+      }
+    }
+  },
+  "issues": []
+}
