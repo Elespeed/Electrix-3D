@@ -79,3 +79,5 @@ fpga/projectxx
 .verilantern/runs/
 .verilantern/local/
 .verilantern/**/.vl-*.lock
+# Derived HEAD-bound capability index; rebuild locally via `vl capability rebuild --repo .`
+.verilantern/capabilities.json
