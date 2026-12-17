@@ -76,4 +76,6 @@ fpga/projectxx
 .agents
 .claude.json
 
-AGENTS.md
+.verilantern/runs/
+.verilantern/local/
+.verilantern/**/.vl-*.lock

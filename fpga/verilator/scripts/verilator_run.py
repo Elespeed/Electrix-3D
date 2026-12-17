@@ -1,7 +1,6 @@
 #!/usr/bin/env python
 #Runner for the Verilator batch flow (task book §8).
 #
-# Verilator counterpart of skill/modelsim-batch-debug/scripts/modelsim_run.py.
 # Thin orchestration on top of `make -C fpga/verilator`: parse args, build the
 # make command (TB / VCD / PERF overrides), run it, then read the result JSON the
 # Makefile always emits (even on failure) and print a compact summary. The skill

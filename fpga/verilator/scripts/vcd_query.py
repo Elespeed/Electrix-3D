@@ -1,7 +1,6 @@
 #!/usr/bin/env python
 #Query bounded facts from a Verilator VCD without loading it into context.
 #
-# Verilator counterpart of skill/modelsim-batch-debug/scripts/vcd_query.py.
 # Self-contained (depends only on `vcdvcd`): summary / scope.list / signal.find /
 # value.at / value.window / edge.find / event.count. Every signal-bearing query
 # requires a signal filter and/or a bounded time range (task book §11.4).

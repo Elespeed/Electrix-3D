@@ -1,7 +1,6 @@
 #!/usr/bin/env python
 #Summarize a Verilator transcript without loading the whole log into context.
 #
-# Verilator counterpart of skill/modelsim-batch-debug/scripts/transcript_summarize.py.
 # Self-contained (no external modules): classifies compile/run/warning/PASS-FAIL,
 # extracts checkpoints, contention [STATS], framebuffer mismatches, and prints a
 # compact JSON summary. Run it on fpga/verilator/logs/transcript_<tb>.log.

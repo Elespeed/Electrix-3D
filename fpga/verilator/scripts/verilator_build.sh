@@ -90,7 +90,12 @@ TIMING_FLAGS=()
 if "$VERILATOR" --help 2>/dev/null | grep -q -- "--timing"; then
     TIMING_FLAGS=(--timing)
 fi
-COMMON=(-sv "${TIMING_FLAGS[@]}" -Wall -Wno-fatal --top-module "$TB" -f "$FILELIST" +define+VERILATOR_BUILD -j "$JOBS" --Mdir "$MDIR")
+# 冒烟清单与 VeriLantern 共用，路径相对清单目录。
+case "$TB" in
+    scene_cmd_fifo_tb|sketch_book_tb|sketch_soc_smoke_tb) FILELIST_FLAG=-F ;;
+    *) FILELIST_FLAG=-f ;;
+esac
+COMMON=(-sv "${TIMING_FLAGS[@]}" -Wall -Wno-fatal --top-module "$TB" "$FILELIST_FLAG" "$FILELIST" +define+VERILATOR_BUILD -j "$JOBS" --Mdir "$MDIR")
 
 : > "$TRANSCRIPT"
 {
@@ -122,7 +127,7 @@ run_logged() {
     "$@" >> "$TRANSCRIPT" 2>&1
 }
 
-if [ ! -f "$FILELIST" ]; then
+if [ ! "$FILELIST_FLAG" "$FILELIST" ]; then
     echo "%Error: filelist not found: $FILELIST" >> "$TRANSCRIPT"
     echo "VERILATOR_COMPILE_RC=99" >> "$TRANSCRIPT"
     echo "VERILATOR_RUN_RC=not_run_no_filelist" >> "$TRANSCRIPT"

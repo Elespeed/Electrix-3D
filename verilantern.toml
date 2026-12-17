@@ -1,0 +1,25 @@
+version = 1
+
+# 这些目标与现有 Verilator 批处理使用相同的时序和告警策略。
+[targets.scene_cmd_fifo_smoke]
+top = "scene_cmd_fifo_tb"
+filelists = ["fpga/verilator/filelist/tb_scene_cmd_fifo_tb.f"]
+build_args = ["-sv", "--timing", "-Wall", "-Wno-fatal", "+define+VERILATOR_BUILD"]
+reporter = "exit_code"
+
+[targets.sketch_book_smoke]
+top = "sketch_book_tb"
+filelists = ["fpga/verilator/filelist/tb_sketch_book_tb.f"]
+build_args = ["-sv", "--timing", "-Wall", "-Wno-fatal", "+define+VERILATOR_BUILD"]
+run_args = ["+DVI_OUT_DIR=."]
+reporter = "exit_code"
+run_timeout = 180
+
+# 需要由 sdk/software/examples/sk_os 构建 sdk/axi_ram.mif。
+# 固件的运行路径准备见 README.md。
+[targets.sketch_soc_smoke]
+top = "sketch_soc_smoke_tb"
+filelists = ["fpga/verilator/filelist/tb_sketch_soc_smoke_tb.f"]
+build_args = ["-sv", "--timing", "-Wall", "-Wno-fatal", "+define+VERILATOR_BUILD"]
+run_args = ["+DVI_OUT_DIR=."]
+reporter = "exit_code"
