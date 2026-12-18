@@ -48,8 +48,8 @@
 | Frame 1 清屏后（320×240） | — | `0` / `066e64a1`（全零） | — | — |
 | Frame 1 完整场景 | **0 / 76,800** (`64641499`) | **0 / 76,800** (`11c98f5a`) | **0 / 307,200** (`54b12a60`) | 93,558 / 93,558 |
 | Frame 2 仅清色后保留 Z + 渲染 | **0 / 76,800** (`0263f226`) | **0 / 76,800** (`09f935cb`) | **0 / 307,200** (`f26715f0`) | 57,154 / 57,153 |
-| Frame 3 故障注入（停顿 5,000 拍） | 复扫 Frame 2 (`0263f226`) | 保持 (`09f935cb`) | 精确 2,560 黑屏像素 (`6cc4bb04`) | 0 / 0 |
-| 恢复后下一完整帧 | 复扫 Frame 2 (`0263f226`) | 保持 (`09f935cb`) | **0 / 307,200** (`f26715f0`) | 0 / 0 |
+| Frame 3 故障注入（停顿 5,000 拍） | 沿用 Frame 2 (`0263f226`) | 沿用 Frame 2 (`09f935cb`) | 精确 2,560 黑屏像素 (`6cc4bb04`) | 0 / 0 |
+| 恢复后下一完整帧 | 沿用 Frame 2 (`0263f226`) | 沿用 Frame 2 (`09f935cb`) | **0 / 307,200** (`f26715f0`) | 0 / 0 |
 
 - **扫描服务上界与诊断计数器实测**：
 
@@ -83,19 +83,28 @@
 - **BRAM36 当量总计**：**146.0 / 365（40.00%）**（142 `RAMB36E1` + 8 `RAMB18E1`），低于 Gate A 预算（147.5），为后续 Task 04 LoongArch SoC 留出 **219.0 块 BRAM36（60.0%）**；VRAM 精确推断为 132 块 `RAMB36E1`（两色页各 38 + Z16 38 + 72 KiB 纹理/调色板 18），零碎片偏离；行 FIFO 推断为 1 块 `RAMB18E1`。
 - **CPU/SoC 预算说明**：当前 SoC 精确分层实测仍标记为 `unknown`，留待 Task 04 整机集成综合与布局布线实测。
 
-### 3.2 双时钟综合时序与 CDC 核查（OOC）
+### 3.2 双时钟综合时序与物理 CDC 约束核查（OOC）
 
-| 时钟 | 目标周期 (ns) | WNS (ns) | TNS (ns) | Failing Endpoints | WPWS (ns) | 说明 |
+| 时钟 / 跨域路径 | 约束 (ns) | WNS (ns) | TNS (ns) | Failing Endpoints | WPWS (ns) | 说明 |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| `core_clk` (50 MHz) | 20.000 | **+2.135** | **0.000** | **0** (47,231) | +8.750 | OOC 综合估算 |
-| `pixel_clk` (25 MHz) | 40.000 | **+32.934** | **0.000** | **0** (527) | +19.500 | OOC 综合估算 |
+| `core_clk` (50 MHz) | 20.000 | **+2.135** | **0.000** | **0** (47,231) | +8.750 | 域内 OOC 综合估算 |
+| `pixel_clk` (25 MHz) | 40.000 | **+32.934** | **0.000** | **0** (527) | +19.500 | 域内 OOC 综合估算 |
+| `pixel_clk -> core_clk` | 20.000 (`-datapath_only`) | **+14.612** | **0.000** | **0** (210) | — | 实测最大物理延迟 5.388 ns |
+| `core_clk -> pixel_clk` | 20.000 (`-datapath_only`) | **+13.742** | **0.000** | **0** (162) | — | 实测最大物理延迟 6.258 ns |
 
-- **CDC 报告**：`No ASYNC_REG = 0`。`report_cdc` 对自定义握手门控邮箱载荷配合 `set_clock_groups -asynchronous` 报出 `pixel_clk -> core_clk` 81 Unsafe / 57 Unknown、`core_clk -> pixel_clk` 1 Unsafe / 154 Unknown（未采用 XPM_CDC 宏），属于已知 OOC/自定义邮箱静态报告特性，功能上已由同步及异步偏频全链路帧级测试覆盖；整机 P&R 与板级验证留待 Task 04。
+- **CDC 约束与端点归因（`report_cdc -details` 共 372 端点，`No ASYNC_REG = 0`）**：
+  - XDC 已移除屏蔽优先级的 `set_clock_groups -asynchronous`，对全部跨域路径施加 `set_max_delay -datapath_only 20.000` 并对 3 组 Gray 指针总线（`wr_gray`、`rd_gray`、`underflow_gray`）施加 `set_bus_skew 10.000`；
+  - `CDC-3`（9 项）：单 bit 2-FF `ASYNC_REG` 同步器（`init`、`present`、`frame`、`frame_ack`、`snap`、`snap_ack`、`core_up`）；
+  - `CDC-6`（2 项）：Gray 编码指针 2-FF `ASYNC_REG` 同步器；
+  - `CDC-15`（66 项）：握手门控的诊断快照寄存器（`snap_min[1:0]`、`snap_latency[31:0]`、`snap_underflow[31:0]` → `diag_*`），仅在 `snap_ack` 2-FF 同步边沿由 CE 门控采样；
+  - `CDC-1`（211 项）与 `CDC-13`（80 项）：握手门控的稳定邮箱载荷（`frame_cmd_open/page/swap`、`present_page_hold`、`slot_y[0:1]`）及行 FIFO SDP BRAM（`pixels`），均在发送端保持稳定并由 2-FF 同步控制事件门控后采样，且物理延迟 ≤ 6.26 ns ≪ 20.0 ns；
+  - `CDC-11`（2 项）：复位单调就绪标志 `pixel_up_reg` 扇出至两处独立 2-FF `ASYNC_REG` 同步器（单调 0→1 仅跳变一次，无多 bit 相关性）。
+- 整机 P&R、板级 I/O 约束及布线后 `report_bus_skew` 实测留待 Task 04。
 
 ---
 
 ## 4. 已知限制与后续交接边界
 
 1. OOC 综合未包含板级引脚约束、整机 MMCM/BUFG 偏斜与布局布线（P&R）时序收敛；整机集成与板级验证属于 Task 04。
-2. `sdk/software/bsp/include/gpu_regs.h` 的 `gpu_wait_seq` 在整整 $2^{32}$ 次提交期间无新执行错误时，历史 `EXEC_ERR_SEQ` 可能与回绕序号重合（已在头文件及规范说明，驱动消费错误后 W1C 即可规避）。
+2. `sdk/software/bsp/include/gpu_regs.h` 的 `gpu_wait_seq` 在整整 $2^{32}$ 次提交期间无新执行错误时，由于硬件仅保留最近一次失败的 `EXEC_ERR_SEQ`（`ERROR_STATUS` W1C 不清除 `EXEC_ERR_SEQ`），历史错误序号回绕重合时可能误判成功命令为失败；驱动应在发现错误后于软件侧记录已消费的错误序号，或避免跨越 $2^{32}$ 周期未核对。
 3. 历史调研任务 `upstream-gpu-selection` 保持 `pending_acceptance` 只读，未静默变更历史状态。

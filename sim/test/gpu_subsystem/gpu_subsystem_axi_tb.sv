@@ -123,11 +123,59 @@ module gpu_subsystem_axi_tb;
         end
         @(negedge core_clk);
         rready = 1;
+        #1;
+        check(!arready, "RREADY must not combinationally raise ARREADY while RVALID is high");
         @(posedge core_clk);
         check(rvalid && rresp === expected && rdata === data, "R response missing at handshake");
         @(negedge core_clk);
         rready = 0;
         check(!rvalid, "duplicate R response");
+    endtask
+
+    // 验证旧读响应阻塞、释放当拍及连续读请求接收（无 RREADY->ARREADY 组合路径、无丢包/重复）。
+    task automatic check_back_to_back_read_no_comb;
+        logic [31:0] first_data, second_data;
+        @(negedge core_clk);
+        araddr = VERSION;
+        arvalid = 1;
+        do @(posedge core_clk); while (!arready);
+        @(negedge core_clk);
+        // 立刻发起第二笔连续读请求（CAPS），此时第一笔响应尚未消费。
+        araddr = CAPS;
+        arvalid = 1;
+        do @(posedge core_clk); while (!rvalid);
+        first_data = rdata;
+        check(first_data === 32'h00010000 && rresp === OKAY, "first back-to-back read mismatch");
+        check(!arready, "ARREADY must stay low while previous R response is pending");
+        // 保持阻塞两拍，确认第二笔地址不被提前接收。
+        repeat (2) begin
+            @(posedge core_clk);
+            check(rvalid && rdata === first_data && !arready, "pending R response or ARREADY violated");
+        end
+        // 拉高 RREADY 消费第一笔响应，同拍 ARREADY 仍须为 0（无组合路径）。
+        @(negedge core_clk);
+        rready = 1;
+        #1;
+        check(!arready, "RREADY->ARREADY combinational path detected during back-to-back read");
+        @(posedge core_clk);
+        check(rvalid && rdata === first_data && !arready, "first R handshake must not simultaneously accept second AR");
+        // 释放后下一拍 ARREADY 拉高，精准接收第二笔地址 CAPS。
+        @(negedge core_clk);
+        rready = 0;
+        #1;
+        check(!rvalid && arready, "ARREADY must assert after R response retires");
+        @(posedge core_clk);
+        @(negedge core_clk);
+        arvalid = 0;
+        do @(posedge core_clk); while (!rvalid);
+        second_data = rdata;
+        check(second_data === 32'h00003f10 && rresp === OKAY, "second back-to-back read data mismatch");
+        @(negedge core_clk);
+        rready = 1;
+        @(posedge core_clk);
+        @(negedge core_clk);
+        rready = 0;
+        check(!rvalid, "duplicate second R response");
     endtask
 
     task automatic expect_reg(input logic [31:0] addr, expected,
@@ -208,6 +256,7 @@ module gpu_subsystem_axi_tb;
             rd(STATUS, actual);
         end while (!actual[0]);
         expect_reg(STATUS, 5, 7);
+        check_back_to_back_read_no_comb();
         expect_reg(VERSION, 'h00010000);
         expect_reg(CAPS, 'h00003f10);
         expect_reg(RETIRED, 0);

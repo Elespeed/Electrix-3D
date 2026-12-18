@@ -9,15 +9,14 @@
   ],
   "status": "pending_acceptance",
   "healthy": true,
-  "source_fingerprint": "c2231f7f4f1b9f302bdfab6e477fbece7dcdfd1880e1e22df06ffffeeaa25921",
+  "source_fingerprint": "d7925a3facf58449badf3814534e99d8646d1366a5426bac1ec683be5e3d3262",
   "summary": {
     "total_tasks": 3,
     "direct_tasks": 3,
     "descendant_projects": 0,
     "execution_counts": {
-      "draft": 1,
       "pending_acceptance": 1,
-      "planned": 1
+      "planned": 2
     },
     "acceptance_counts": {
       "pending": 1,
@@ -78,14 +77,15 @@
       },
       "gpu-std-if-and-frame-verif": {
         "title": "Task 03 — Standard Host Interface, BRAM VRAM & Automated Frame Verification",
-        "status": "draft",
+        "status": "planned",
         "depends_on": [
           "gpu-core-port"
         ],
         "execution": {
-          "status": "draft",
+          "status": "planned",
           "source": "state.json",
-          "binding": "unbound"
+          "binding": "unbound",
+          "reason": "Task 03 plan and architecture frozen; addressing Round 1 review findings"
         },
         "acceptance": {
           "verdict": "unknown",
@@ -106,7 +106,7 @@
         "blockers": [],
         "remaining": [],
         "evidence": [],
-        "updated_at": null,
+        "updated_at": "2026-12-18",
         "healthy": true
       },
       "upstream-gpu-selection": {

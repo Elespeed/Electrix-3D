@@ -106,9 +106,10 @@ module gpu_axi_lite_if (
     assign irq = |(irq_status & irq_enable);
 
     // 空缓冲可直接使用当前握手载荷，响应阻塞时独立暂存地址和数据。
+    // ARREADY 严格由寄存状态驱动，避免 s_axi_rready -> s_axi_arready 组合路径（AMBA AXI §A3.1.1）。
     assign s_axi_awready = !aw_pending;
     assign s_axi_wready = !w_pending;
-    assign s_axi_arready = !s_axi_rvalid || s_axi_rready;
+    assign s_axi_arready = !s_axi_rvalid;
     assign write_fire = (!s_axi_bvalid || s_axi_bready) &&
                         (aw_pending || s_axi_awvalid) && (w_pending || s_axi_wvalid);
     assign read_fire = s_axi_arready && s_axi_arvalid;

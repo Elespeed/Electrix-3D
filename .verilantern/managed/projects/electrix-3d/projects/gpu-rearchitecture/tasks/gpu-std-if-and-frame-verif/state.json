@@ -1,7 +1,11 @@
 {
   "schema_version": 1,
   "task_id": "gpu-std-if-and-frame-verif",
-  "revision": 0,
-  "status": "draft",
-  "nodes": {}
+  "revision": 1,
+  "status": "planned",
+  "nodes": {},
+  "review_protocol": "review_history_v1",
+  "last_op_id": "9182b0512ce14bfb90dad82d4b767f62",
+  "updated_at": "2026-12-18",
+  "reason": "Task 03 plan and architecture frozen; addressing Round 1 review findings"
 }

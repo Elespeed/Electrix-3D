@@ -9,15 +9,14 @@
   ],
   "status": "pending_acceptance",
   "healthy": true,
-  "source_fingerprint": "34e126ceafaaa5a186c8a09093def66830d6037454949719f90b6e4cc7acbbf4",
+  "source_fingerprint": "4c69a048519091d99b1852f744f5e234c45d2bc8df0a77862daa193e35a1c188",
   "summary": {
     "total_tasks": 7,
     "direct_tasks": 0,
     "descendant_projects": 4,
     "execution_counts": {
-      "draft": 1,
       "pending_acceptance": 5,
-      "planned": 1
+      "planned": 2
     },
     "acceptance_counts": {
       "pending": 5,
@@ -114,9 +113,8 @@
         "healthy": true,
         "total_tasks": 3,
         "execution_counts": {
-          "draft": 1,
           "pending_acceptance": 1,
-          "planned": 1
+          "planned": 2
         },
         "acceptance_counts": {
           "pending": 1,
