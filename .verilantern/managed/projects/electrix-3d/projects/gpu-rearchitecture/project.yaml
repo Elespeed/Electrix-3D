@@ -8,3 +8,4 @@ scope: Fixed-function 3D GPU rearchitecture with Z-buffer, projection, rasteriza
 tasks:
 - tasks/upstream-gpu-selection/task.yaml
 - tasks/gpu-core-port/task.yaml
+- tasks/gpu-std-if-and-frame-verif/task.yaml

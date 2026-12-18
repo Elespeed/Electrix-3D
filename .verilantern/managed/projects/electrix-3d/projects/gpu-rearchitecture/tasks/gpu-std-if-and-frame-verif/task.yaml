@@ -1,0 +1,50 @@
+schema_version: 1
+kind: documentation-task
+id: gpu-std-if-and-frame-verif
+project_id: gpu-rearchitecture
+title: Task 03 — Standard Host Interface, BRAM VRAM & Automated Frame Verification
+depends_on:
+- gpu-core-port
+prompt: prompt.md
+state: state.json
+source_scope:
+  implementation_files:
+  - rtl/gpu_pico/pico_gs_core_top.sv
+  - rtl/gpu_pico/components/pixel-write/src/color_tile_cache.sv
+  - rtl/gpu_subsystem/gpu_cmd_fifo.sv
+  - rtl/gpu_subsystem/gpu_axi_lite_if.sv
+  - rtl/gpu_subsystem/gpu_vram_bram_backend.sv
+  - rtl/gpu_subsystem/gpu_scan_line_fifo.sv
+  - rtl/gpu_subsystem/gpu_scanout_top.sv
+  - rtl/gpu_subsystem/gpu_subsystem_top.sv
+  - rtl/gpu_subsystem/gpu_subsystem.f
+  - sdk/software/bsp/include/gpu_regs.h
+  - fpga/vivado/ooc/synth_gpu_subsystem_ooc.tcl
+  - fpga/vivado/ooc/gpu_subsystem_ooc.xdc
+  interface_files:
+  - rtl/gpu_subsystem/gpu_subsystem_top.sv
+  - sdk/software/bsp/include/gpu_regs.h
+  - verilantern.toml
+  test_files:
+  - sim/test/gpu_subsystem/gpu_subsystem_vram_tb.sv
+  - sim/test/gpu_subsystem/gpu_subsystem_axi_tb.sv
+  - sim/test/gpu_subsystem/gpu_subsystem_frame_tb.sv
+  - fpga/verilator/filelist/tb_gpu_subsystem_vram_tb.f
+  - fpga/verilator/filelist/tb_gpu_subsystem_axi_tb.f
+  - fpga/verilator/filelist/tb_gpu_subsystem_frame_tb.f
+  - sim/test/gpu_pico/upstream_compat/compat_include/format
+  - sim/test/gpu_pico/upstream_compat/harness_zbuf_32set_export.patch
+  - sim/test/gpu_pico/upstream_compat/README.md
+  shared_dependencies:
+  - rtl/gpu_pico/pico_gs_core.f
+  protected_files:
+  - rtl/gpu_pico/LICENSE.pico-gs
+  - rtl/gpu_pico/UPSTREAM_ORIGIN.md
+objectives:
+- 完成 Task 02 前序文档与上游验证补丁收口，并冻结 320x240 显存布局、RGB565/RGB332 BRAM 方案及 Reverse-Z/Hi-Z 契约
+- 在 pico_gs_core_top 外实现 CPU-neutral AXI4-Lite 主机接口、真实可综合 BRAM 显存后端与 320x240 RGB332 双缓冲双时钟扫描输出
+- 建立轻量 UVM 风格自动化帧级验证平台并通过同步/异步全链路 320x240 对照与 Vivado 2020.2 XC7A200T OOC 综合验收
+exit_criteria:
+- 新增 4 项子系统目标与既有 6 项核心单元目标全部通过 VeriLantern vl run 受控执行
+- 320x240 全帧 RGB565/Z16 与 640x480 RGB332 扫描输出与独立参考模型零差异，同步及异步模式下零欠载且故障注入恢复通过
+- Vivado 2020.2 XC7A200T OOC 综合 0 Error / 0 Critical Warning，BRAM 与双时钟时序满足预期预算

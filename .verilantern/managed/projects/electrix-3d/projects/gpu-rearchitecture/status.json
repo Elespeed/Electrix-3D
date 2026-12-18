@@ -4,28 +4,30 @@
   "parent_id": "electrix-3d",
   "task_states": [
     "tasks/gpu-core-port/state.json",
+    "tasks/gpu-std-if-and-frame-verif/state.json",
     "tasks/upstream-gpu-selection/state.json"
   ],
   "status": "pending_acceptance",
   "healthy": true,
-  "source_fingerprint": "31e17311ed0dd1fceffa472b3ad2c2a310f2c3a899b443578574e7f2ed5e4ca4",
+  "source_fingerprint": "c2231f7f4f1b9f302bdfab6e477fbece7dcdfd1880e1e22df06ffffeeaa25921",
   "summary": {
-    "total_tasks": 2,
-    "direct_tasks": 2,
+    "total_tasks": 3,
+    "direct_tasks": 3,
     "descendant_projects": 0,
     "execution_counts": {
+      "draft": 1,
       "pending_acceptance": 1,
       "planned": 1
     },
     "acceptance_counts": {
       "pending": 1,
-      "unknown": 1
-    },
-    "integration_counts": {
       "unknown": 2
     },
+    "integration_counts": {
+      "unknown": 3
+    },
     "resource_counts": {
-      "unrecorded": 2
+      "unrecorded": 3
     },
     "nodes": {
       "total": 5,
@@ -72,6 +74,39 @@
         "remaining": [],
         "evidence": [],
         "updated_at": "2026-12-18",
+        "healthy": true
+      },
+      "gpu-std-if-and-frame-verif": {
+        "title": "Task 03 — Standard Host Interface, BRAM VRAM & Automated Frame Verification",
+        "status": "draft",
+        "depends_on": [
+          "gpu-core-port"
+        ],
+        "execution": {
+          "status": "draft",
+          "source": "state.json",
+          "binding": "unbound"
+        },
+        "acceptance": {
+          "verdict": "unknown",
+          "gate_ids": []
+        },
+        "integration": {
+          "status": "unknown"
+        },
+        "resources": {
+          "status": "unrecorded"
+        },
+        "nodes": {
+          "total": 0,
+          "completed": 0,
+          "completed_ids": [],
+          "incomplete_ids": []
+        },
+        "blockers": [],
+        "remaining": [],
+        "evidence": [],
+        "updated_at": null,
         "healthy": true
       },
       "upstream-gpu-selection": {

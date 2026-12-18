@@ -64,3 +64,43 @@ runtime_files = [
   "rtl/gpu_pico/components/rasterizer/recip_q_init.hex",
 ]
 reporter = "exit_code"
+
+# GPU Rearchitecture Task 03: 标准主机接口、真实 BRAM 显存与自动帧级验证目标
+[targets.gpu_subsystem_vram]
+top = "gpu_subsystem_vram_tb"
+filelists = ["fpga/verilator/filelist/tb_gpu_subsystem_vram_tb.f"]
+build_args = ["-sv", "--timing", "-Wall", "-Wno-fatal"]
+reporter = "exit_code"
+
+[targets.gpu_subsystem_axi]
+top = "gpu_subsystem_axi_tb"
+filelists = ["fpga/verilator/filelist/tb_gpu_subsystem_axi_tb.f"]
+build_args = ["-sv", "--timing", "-Wall", "-Wno-fatal"]
+runtime_files = [
+  "rtl/gpu_pico/components/rasterizer/recip_area_init.hex",
+  "rtl/gpu_pico/components/rasterizer/recip_q_init.hex",
+]
+reporter = "exit_code"
+
+[targets.gpu_subsystem_frame_sync]
+top = "gpu_subsystem_frame_tb"
+filelists = ["fpga/verilator/filelist/tb_gpu_subsystem_frame_tb.f"]
+build_args = ["-sv", "--timing", "-Wall", "-Wno-fatal"]
+runtime_files = [
+  "rtl/gpu_pico/components/rasterizer/recip_area_init.hex",
+  "rtl/gpu_pico/components/rasterizer/recip_q_init.hex",
+]
+reporter = "exit_code"
+run_timeout = 300
+
+[targets.gpu_subsystem_frame_async]
+top = "gpu_subsystem_frame_tb"
+filelists = ["fpga/verilator/filelist/tb_gpu_subsystem_frame_tb.f"]
+build_args = ["-sv", "--timing", "-Wall", "-Wno-fatal"]
+run_args = ["+ASYNC_CLOCKS"]
+runtime_files = [
+  "rtl/gpu_pico/components/rasterizer/recip_area_init.hex",
+  "rtl/gpu_pico/components/rasterizer/recip_q_init.hex",
+]
+reporter = "exit_code"
+run_timeout = 300

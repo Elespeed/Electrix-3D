@@ -2,7 +2,11 @@
 
 // 独立单时钟渲染核心，寄存器映射和渲染模块接线源于 pico-gs。
 // 上游许可证见 LICENSE.pico-gs。
-module pico_gs_core_top (
+module pico_gs_core_top #(
+    // 默认保持上游 Hi-Z 整块拒绝与颜色 cache lazy-zero 行为；子系统实例可按规范关闭。
+    parameter bit ENABLE_HIZ_REJECT = 1'b1,
+    parameter bit COLOR_LAZY_ZERO   = 1'b1
+) (
     input  wire        clk,
     input  wire        rst_n,
     // 在 valid 和 ready 同时为高的上升沿采样命令。rw 为 1 表示读。
@@ -562,7 +566,7 @@ module pico_gs_core_top (
         .frag_tile_start(),
         .frag_tile_end(),
         .frag_hiz_uninit(),
-        .z_test_en(mode_z_test),
+        .z_test_en(ENABLE_HIZ_REJECT && mode_z_test),
         .fb_width_log2(fb_width_log2),
         .fb_height_log2(fb_height_log2),
         .hiz_wr_en(pp_hiz_wr_en),
@@ -652,7 +656,9 @@ module pico_gs_core_top (
         .pipeline_empty(pp_pipeline_empty)
     );
 
-    color_tile_cache u_color_tile_cache (
+    color_tile_cache #(
+        .COLOR_LAZY_ZERO(COLOR_LAZY_ZERO)
+    ) u_color_tile_cache (
         .clk(clk),
         .rst_n(rst_n),
         .rd_req(pp_color_rd_req),

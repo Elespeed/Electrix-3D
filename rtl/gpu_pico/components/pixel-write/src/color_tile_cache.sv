@@ -30,7 +30,10 @@
 //   - `invalidate_done` output pulse (not present in UNIT-012)
 //   - `flush` / `invalidate` driven directly by register-file pulses
 
-module color_tile_cache (
+module color_tile_cache #(
+    // 默认保持上游 lazy-zero 行为；子系统实例可关闭以使所有 miss 从真实 BRAM 回填。
+    parameter bit COLOR_LAZY_ZERO = 1'b1
+) (
     input  wire         clk,
     input  wire         rst_n,
 
@@ -136,7 +139,7 @@ module color_tile_cache (
     reg         uninit_rd_flag;      // Registered read data from Port A
 
     // Extracted flag (valid 1 cycle after read address driven)
-    wire        uninit_flag = uninit_rd_flag;
+    wire        uninit_flag = COLOR_LAZY_ZERO ? uninit_rd_flag : 1'b0;
 
     // ====================================================================
     // Tag EBR Wire Declarations

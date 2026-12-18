@@ -9,24 +9,25 @@
   ],
   "status": "pending_acceptance",
   "healthy": true,
-  "source_fingerprint": "51b11458181a1086349c1470f95bc9b87601c7878fa957073c5a7d3e814b6ae3",
+  "source_fingerprint": "34e126ceafaaa5a186c8a09093def66830d6037454949719f90b6e4cc7acbbf4",
   "summary": {
-    "total_tasks": 6,
+    "total_tasks": 7,
     "direct_tasks": 0,
     "descendant_projects": 4,
     "execution_counts": {
+      "draft": 1,
       "pending_acceptance": 5,
       "planned": 1
     },
     "acceptance_counts": {
       "pending": 5,
-      "unknown": 1
+      "unknown": 2
     },
     "integration_counts": {
-      "unknown": 6
+      "unknown": 7
     },
     "resource_counts": {
-      "unrecorded": 6
+      "unrecorded": 7
     },
     "nodes": {
       "total": 5,
@@ -111,20 +112,21 @@
         "title": "GPU Rearchitecture",
         "status": "pending_acceptance",
         "healthy": true,
-        "total_tasks": 2,
+        "total_tasks": 3,
         "execution_counts": {
+          "draft": 1,
           "pending_acceptance": 1,
           "planned": 1
         },
         "acceptance_counts": {
           "pending": 1,
-          "unknown": 1
-        },
-        "integration_counts": {
           "unknown": 2
         },
+        "integration_counts": {
+          "unknown": 3
+        },
         "resource_counts": {
-          "unrecorded": 2
+          "unrecorded": 3
         },
         "nodes": {
           "total": 5,
