@@ -1,6 +1,14 @@
 # Electrix-3D
 
-Electrix-3D 是基于 LoongArch 的 FPGA SoC，集成 3D 图形渲染与显示。当前先完善工程基础和可复现的帧验证，再推进高级 3D 渲染器及 Z-buffer。
+Electrix-3D 是基于 LoongArch 的 FPGA SoC，集成 3D 图形渲染与显示。
+
+## 当前研发方向与项目规划
+
+- **已暂停**：旧 Scene Controller 论文专项实验矩阵已暂停，不再作为当前工程门禁或主线开发目标。
+- **工程基础（`engineering-foundation`）**：冻结干净基线、接入官方 VeriLantern 工作流与冒烟入口，并保持历史与实测证据可追溯。
+- **后续方向**：`frame-verification`（面向高阶 3D 处理器的自动帧验证）与 `advanced-3d-renderer`（首要方向为 **Z-buffer / 深度缓冲**；下一阶段先完成公开开源方案、许可证与架构选型调查，再行移植与验证）。
+
+> **Windows / WSL 使用说明**：在 Windows 上通过 `git worktree` 创建的工作树中，托管管理命令（`vl status` / `vl doctor` / `vl project schedule` / `vl task context` / `vl policy show` / `vl capability rebuild`）建议在 Windows 侧运行，真实 Verilator 5.048 仿真（`vl run ...` / `make -C fpga/verilator ...`）在 WSL 侧运行。
 
 | 目录 | 内容 |
 | --- | --- |
