@@ -6,3 +6,5 @@ projects:
 - projects/engineering-foundation/project.yaml
 - projects/frame-verification/project.yaml
 - projects/advanced-3d-renderer/project.yaml
+tasks:
+- tasks/graduate-proposal/task.yaml
