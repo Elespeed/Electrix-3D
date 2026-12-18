@@ -3,70 +3,46 @@
   "project_id": "gpu-rearchitecture",
   "task_id": "upstream-gpu-selection",
   "protocol": "review_history_v1",
-  "reviewer": "codex/gpt-6.2-sol:medium",
-  "verdict": "fail",
+  "reviewer": "main-planner/issue-6-comment-2",
+  "verdict": "approve_with_limitations",
   "findings": [],
   "open_findings": [],
   "resolved_findings": [],
   "open_blocking_count": 0,
-  "limitations": [],
+  "limitations": [
+    "Remote planner review did not re-run local WSL/Vivado or inspect isolated workspace raw logs; local PoC retained at manual_local_poc trust level.",
+    "Selection approved for MIT londey/pico-gs (07eaf6c4d1b221e5bf7efba1b6778a90ddd1932f) cherry-pick baseline; no main_integration granted; Task 02 formal dispatch awaits final closeout verification on Issue #6."
+  ],
   "evidence_sha256": {
     "research/upstream-gpu-selection.md": "590d238d7e98fad1ef7dc8c98868c850eca4dbb62aaa8c3f235f18d34efa4179",
     "evidence/native-poc-report.md": "934879518e925e66ee7d84a6544b68abd169dc7dc20886f7dc88ea45b38454f5",
     "research/soc-bram-audit.md": "06cf216ff4422ebc2972728ed73aa5690395cb9867edeca7edaab82d21d59a54",
     "spec/gpu-soc-boundary-and-dag.md": "c8d12ac821088e4f01af9303aca095c6e4dfadd83d574fea1ce9bda5515785f3"
   },
-  "summary": "Round 2 verified private-path cleanup and BRAM/SRAM arithmetic, and identified 2 remaining minor gaps: (1) missing systemrs/systemrs (20cb1c83) in Rust Git dep list, (2) Vivado Tcl scripts needed inline self-contained reproduction steps. Both fixed immediately after Round 2; awaiting main planner acceptance on Issue #6.",
+  "summary": "Recorded main planner conditional closeout & baseline selection approval from Issue #6 Comment #2 (Elespeed, 2026-12-18T08:53:09Z): MIT pico-gs cherry-pick approved, 320x240 dual RGB332 + Z16 planning point accepted, Task 01 selection/docs separated from Task 02+ RTL acceptance.",
   "git": {
-    "head_commit": "b14fed9c46fa411a16c1b7d689973288e4b24e86",
-    "candidate_commit": "b14fed9c46fa411a16c1b7d689973288e4b24e86",
-    "candidate_tree": "60d1bb4f93c6adf0d7f34713315b73e62c4201db",
-    "source_snapshot_sha256": "4eb31f42d10ff4497b157be02ea3dc1779cb521e63dfefecad4ca011cbfabafd",
+    "head_commit": "9e9dec57c4ee2ba396fcf07428c7b7c55be0a572",
+    "candidate_commit": "9e9dec57c4ee2ba396fcf07428c7b7c55be0a572",
+    "candidate_tree": "601ae64766100c338ccf8bac571f059cf2e49c2c",
+    "source_snapshot_sha256": "98e85addbc437bece3a2885054d21bcc1eea0335ec3f755db7d746296ceee4fe",
     "branch": "gpu-rearchitecture/task01-upstream-gpu-selection",
     "clean": false,
-    "source_clean": false,
+    "source_clean": true,
     "dirty_paths": [
-      ".verilantern/managed.yaml",
-      ".verilantern/managed/projects/electrix-3d/project.yaml",
-      ".verilantern/managed/projects/electrix-3d/projects/gpu-rearchitecture/project.yaml",
-      ".verilantern/managed/projects/electrix-3d/projects/gpu-rearchitecture/status.json",
-      ".verilantern/managed/projects/electrix-3d/projects/gpu-rearchitecture/tasks/upstream-gpu-selection/evidence/native-poc-report.md",
       ".verilantern/managed/projects/electrix-3d/projects/gpu-rearchitecture/tasks/upstream-gpu-selection/evidence/review-history.jsonl",
-      ".verilantern/managed/projects/electrix-3d/projects/gpu-rearchitecture/tasks/upstream-gpu-selection/evidence/review.json",
-      ".verilantern/managed/projects/electrix-3d/projects/gpu-rearchitecture/tasks/upstream-gpu-selection/plan.yaml",
-      ".verilantern/managed/projects/electrix-3d/projects/gpu-rearchitecture/tasks/upstream-gpu-selection/prompt.md",
-      ".verilantern/managed/projects/electrix-3d/projects/gpu-rearchitecture/tasks/upstream-gpu-selection/research/soc-bram-audit.md",
-      ".verilantern/managed/projects/electrix-3d/projects/gpu-rearchitecture/tasks/upstream-gpu-selection/research/upstream-gpu-selection.md",
-      ".verilantern/managed/projects/electrix-3d/projects/gpu-rearchitecture/tasks/upstream-gpu-selection/spec/gpu-soc-boundary-and-dag.md",
-      ".verilantern/managed/projects/electrix-3d/projects/gpu-rearchitecture/tasks/upstream-gpu-selection/state.json",
-      ".verilantern/managed/projects/electrix-3d/projects/gpu-rearchitecture/tasks/upstream-gpu-selection/task.yaml",
-      ".verilantern/managed/projects/electrix-3d/status.json"
+      ".verilantern/managed/projects/electrix-3d/projects/gpu-rearchitecture/tasks/upstream-gpu-selection/evidence/review.json"
     ],
-    "dirty_source_paths": [
-      ".verilantern/managed.yaml",
-      ".verilantern/managed/projects/electrix-3d/project.yaml",
-      ".verilantern/managed/projects/electrix-3d/projects/gpu-rearchitecture/project.yaml",
-      ".verilantern/managed/projects/electrix-3d/projects/gpu-rearchitecture/tasks/upstream-gpu-selection/plan.yaml",
-      ".verilantern/managed/projects/electrix-3d/projects/gpu-rearchitecture/tasks/upstream-gpu-selection/prompt.md",
-      ".verilantern/managed/projects/electrix-3d/projects/gpu-rearchitecture/tasks/upstream-gpu-selection/research/soc-bram-audit.md",
-      ".verilantern/managed/projects/electrix-3d/projects/gpu-rearchitecture/tasks/upstream-gpu-selection/research/upstream-gpu-selection.md",
-      ".verilantern/managed/projects/electrix-3d/projects/gpu-rearchitecture/tasks/upstream-gpu-selection/spec/gpu-soc-boundary-and-dag.md",
-      ".verilantern/managed/projects/electrix-3d/projects/gpu-rearchitecture/tasks/upstream-gpu-selection/task.yaml"
-    ],
+    "dirty_source_paths": [],
     "dirty_delivery_paths": [
-      ".verilantern/managed/projects/electrix-3d/projects/gpu-rearchitecture/status.json",
-      ".verilantern/managed/projects/electrix-3d/projects/gpu-rearchitecture/tasks/upstream-gpu-selection/evidence/native-poc-report.md",
       ".verilantern/managed/projects/electrix-3d/projects/gpu-rearchitecture/tasks/upstream-gpu-selection/evidence/review-history.jsonl",
-      ".verilantern/managed/projects/electrix-3d/projects/gpu-rearchitecture/tasks/upstream-gpu-selection/evidence/review.json",
-      ".verilantern/managed/projects/electrix-3d/projects/gpu-rearchitecture/tasks/upstream-gpu-selection/state.json",
-      ".verilantern/managed/projects/electrix-3d/status.json"
+      ".verilantern/managed/projects/electrix-3d/projects/gpu-rearchitecture/tasks/upstream-gpu-selection/evidence/review.json"
     ],
     "status_ok": true
   },
-  "recorded_at": "2026-12-18T08:28:47.916474+00:00",
+  "recorded_at": "2026-12-18T09:14:34.786113+00:00",
   "authoritative_source": "evidence/review-history.jsonl",
   "history_status": "complete",
-  "event_count": 2,
-  "latest_event_id": "rev-c528e3387b604606ad9e9c6408eb3515",
-  "review_round": 2
+  "event_count": 4,
+  "latest_event_id": "rev-aa62399459b446ab858b120f9df8922c",
+  "review_round": 4
 }

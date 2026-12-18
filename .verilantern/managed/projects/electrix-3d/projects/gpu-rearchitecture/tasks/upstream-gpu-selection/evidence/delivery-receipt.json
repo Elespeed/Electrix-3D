@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "message_type": "DELIVERY",
+  "delivery_id": "issue-6-task01-closeout-r3",
+  "project_id": "gpu-rearchitecture",
+  "task_id": "upstream-gpu-selection",
+  "reply_to": null,
+  "delivery_status": "incomplete",
+  "content_sha256": "130bb18755c8398604f915a1cd1efc9cf1ee10309cfd4507ce402016caf66375",
+  "objective_facts": {
+    "origin": "engine_derived",
+    "git": {
+      "branch": "gpu-rearchitecture/task01-upstream-gpu-selection",
+      "candidate_commit": "9e9dec57c4ee2ba396fcf07428c7b7c55be0a572",
+      "source_clean": true,
+      "clean": false,
+      "frozen_source_commit": "9e9dec57c4ee2ba396fcf07428c7b7c55be0a572",
+      "frozen_source_binding": "ancestor_only"
+    },
+    "publication": {
+      "status": null,
+      "branch": null,
+      "remote": null,
+      "remote_url_sha256": null,
+      "local_sha": null,
+      "frozen_source_commit": null,
+      "task_id": null,
+      "reason": null,
+      "remote_sha": null,
+      "recorded_remote_sha": null,
+      "claimed_publication_verified": null,
+      "publication_verified": false,
+      "publication_provenance": null
+    },
+    "project": {
+      "project_id": "gpu-rearchitecture",
+      "status": "pending_acceptance",
+      "healthy": true,
+      "total_tasks": 1,
+      "execution_counts": {
+        "pending_acceptance": 1
+      },
+      "acceptance_counts": {
+        "pending": 1
+      },
+      "integration_counts": {
+        "unknown": 1
+      },
+      "nodes": {
+        "total": 5,
+        "completed": 0,
+        "pending": 5,
+        "running": 0,
+        "blocked": 0,
+        "stale": 0,
+        "other": 0
+      }
+    },
+    "tasks": [
+      {
+        "project_id": "gpu-rearchitecture",
+        "task_id": "upstream-gpu-selection",
+        "execution": {
+          "status": "pending_acceptance",
+          "source": "state.json",
+          "binding": "unbound_history"
+        },
+        "acceptance": {
+          "verdict": "pending",
+          "gate_ids": []
+        },
+        "integration": {
+          "status": "unknown"
+        },
+        "resources": {
+          "status": "unrecorded"
+        },
+        "healthy": true,
+        "nodes": {
+          "completed": 0,
+          "total": 5
+        },
+        "remaining_count": 0,
+        "review": {
+          "verdict": "approve_with_limitations",
+          "reviewer": "main-planner/issue-6-comment-2",
+          "review_round": 4,
+          "open_blocking_count": 0,
+          "history_status": "complete",
+          "open_findings_count": 0,
+          "resolved_findings_count": 0,
+          "limitations": [
+            "Remote planner review did not re-run local WSL/Vivado or inspect isolated workspace raw logs; local PoC retained at manual_local_poc trust level.",
+            "Selection approved for MIT londey/pico-gs (07eaf6c4d1b221e5bf7efba1b6778a90ddd1932f) cherry-pick baseline; no main_integration granted; Task 02 formal dispatch awaits final closeout verification on Issue #6."
+          ]
+        },
+        "verification_runs": [],
+        "limitations": []
+      }
+    ],
+    "budget": {
+      "project_usage": {
+        "calls": "unknown",
+        "retries": "unknown",
+        "elapsed_seconds": "unknown",
+        "active_reservations": 0,
+        "total_tokens": "unknown",
+        "token_completeness": "unknown",
+        "cost_usd": "unknown",
+        "cost_completeness": "unknown"
+      },
+      "project_limits": {},
+      "exhausted": false,
+      "violations": [],
+      "task_usage": {
+        "calls": "unknown",
+        "retries": "unknown",
+        "elapsed_seconds": "unknown",
+        "active_reservations": 0,
+        "total_tokens": "unknown",
+        "token_completeness": "unknown",
+        "cost_usd": "unknown",
+        "cost_completeness": "unknown"
+      },
+      "task_limits": {}
+    },
+    "preserved_pending_acceptance": [
+      {
+        "project_id": "engineering-foundation",
+        "task_id": "baseline-audit",
+        "status": "pending_acceptance",
+        "read_only": true
+      },
+      {
+        "project_id": "engineering-foundation",
+        "task_id": "baseline-consolidation",
+        "status": "pending_acceptance",
+        "read_only": true
+      },
+      {
+        "project_id": "engineering-foundation",
+        "task_id": "foundation-closeout",
+        "status": "pending_acceptance",
+        "read_only": true
+      },
+      {
+        "project_id": "engineering-foundation",
+        "task_id": "verilantern-integration",
+        "status": "pending_acceptance",
+        "read_only": true
+      }
+    ]
+  }
+}
