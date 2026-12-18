@@ -23,3 +23,40 @@ filelists = ["fpga/verilator/filelist/tb_sketch_soc_smoke_tb.f"]
 build_args = ["-sv", "--timing", "-Wall", "-Wno-fatal", "+define+VERILATOR_BUILD"]
 run_args = ["+DVI_OUT_DIR=."]
 reporter = "exit_code"
+
+# GPU Rearchitecture Task 02: 独立移植 pico-gs 核心与 Tag RAM 单元测试目标
+[targets.pico_gs_tag_bram_smoke]
+top = "tb_tag_bram"
+filelists = ["fpga/verilator/filelist/tb_pico_gs_tag_bram.f"]
+build_args = ["-sv", "--timing", "-Wall", "-Wno-fatal"]
+reporter = "exit_code"
+
+[targets.pico_gs_early_z_smoke]
+top = "tb_early_z"
+filelists = ["fpga/verilator/filelist/tb_pico_gs_early_z.f"]
+build_args = ["-sv", "--timing", "-Wall", "-Wno-fatal"]
+reporter = "exit_code"
+
+[targets.pico_gs_zbuf_uninit_smoke]
+top = "tb_zbuf_uninit"
+filelists = ["fpga/verilator/filelist/tb_pico_gs_zbuf_uninit.f"]
+build_args = ["-sv", "--timing", "-Wall", "-Wno-fatal"]
+reporter = "exit_code"
+
+[targets.pico_gs_color_tile_cache_smoke]
+top = "tb_color_tile_cache"
+filelists = ["fpga/verilator/filelist/tb_pico_gs_color_tile_cache.f"]
+build_args = ["-sv", "--timing", "-Wall", "-Wno-fatal"]
+reporter = "exit_code"
+
+[targets.pico_gs_dither_smoke]
+top = "tb_dither"
+filelists = ["fpga/verilator/filelist/tb_pico_gs_dither.f"]
+build_args = ["-sv", "--timing", "-Wall", "-Wno-fatal"]
+reporter = "exit_code"
+
+[targets.pico_gs_rasterizer_smoke]
+top = "tb_rasterizer"
+filelists = ["fpga/verilator/filelist/tb_pico_gs_rasterizer.f"]
+build_args = ["-sv", "--timing", "-Wall", "-Wno-fatal"]
+reporter = "exit_code"

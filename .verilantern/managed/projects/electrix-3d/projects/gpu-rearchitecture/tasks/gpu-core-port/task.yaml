@@ -1,0 +1,67 @@
+schema_version: 1
+kind: documentation-task
+id: gpu-core-port
+project_id: gpu-rearchitecture
+title: Task 02 — Pico-GS Core Port & Artix-7 Z-Buffer Verification
+depends_on:
+- upstream-gpu-selection
+prompt: prompt.md
+state: state.json
+source_scope:
+  implementation_files:
+  - rtl/gpu_pico/pico_gs_core_top.sv
+  - rtl/gpu_pico/pico_gs_core.f
+  - rtl/gpu_pico/components/zbuf/src/zbuf_tag_bram.sv
+  - rtl/gpu_pico/components/pixel-write/src/color_tile_tag_bram.sv
+  - rtl/gpu_pico/components/zbuf/src/zbuf_tile_cache.sv
+  - rtl/gpu_pico/components/rasterizer/src/rasterizer.sv
+  - rtl/gpu_pico/components/rasterizer/src/raster_recip_area.sv
+  - rtl/gpu_pico/components/rasterizer/src/raster_recip_q.sv
+  - rtl/gpu_pico/components/memory/src/sram_arbiter.sv
+  - fpga/vivado/ooc/synth_pico_gs_core_ooc.tcl
+  - fpga/vivado/ooc/pico_gs_core_ooc.xdc
+  interface_files:
+  - rtl/gpu_pico/pico_gs_core_top.sv
+  - rtl/gpu_pico/UPSTREAM_ORIGIN.md
+  - verilantern.toml
+  test_files:
+  - sim/test/gpu_pico/unit/tb_tag_bram.sv
+  - sim/test/gpu_pico/unit/tb_early_z.sv
+  - sim/test/gpu_pico/unit/tb_zbuf_uninit.sv
+  - sim/test/gpu_pico/unit/tb_color_tile_cache.sv
+  - sim/test/gpu_pico/unit/tb_dither.sv
+  - sim/test/gpu_pico/unit/tb_rasterizer.sv
+  - sim/test/gpu_pico/unit/run_unit_tests.sh
+  - sim/test/gpu_pico/core/sim_pico_gs_core.cpp
+  - sim/test/gpu_pico/core/mock_vram.hpp
+  - sim/test/gpu_pico/core/compare_golden.py
+  - sim/test/gpu_pico/core/run_core_tests.sh
+  - fpga/verilator/filelist/tb_pico_gs_tag_bram.f
+  - fpga/verilator/filelist/tb_pico_gs_early_z.f
+  - fpga/verilator/filelist/tb_pico_gs_zbuf_uninit.f
+  - fpga/verilator/filelist/tb_pico_gs_color_tile_cache.f
+  - fpga/verilator/filelist/tb_pico_gs_dither.f
+  - fpga/verilator/filelist/tb_pico_gs_rasterizer.f
+  - fpga/verilator/filelist/tb_pico_gs_core_top.f
+  shared_dependencies:
+  - rtl/gpu_pico/pkg/fp_types_pkg.sv
+  - rtl/gpu_pico/components/rasterizer/recip_area_init.hex
+  - rtl/gpu_pico/components/rasterizer/recip_q_init.hex
+  protected_files:
+  - rtl/gpu_pico/LICENSE.pico-gs
+objectives:
+- 'Gate A: Recover upstream pico-gs@07eaf6c4 correctness baseline (test-depth-test,
+  test-textured-cube, and 15a Hi-Z root cause)'
+- 'Gate B: Selectively port pico-gs MIT core RTL, replace PDPW16KD tag BRAMs with
+  Xilinx-synthesizable equivalents, and add CPU-less standalone wrapper'
+- 'Gate C: Execute standalone unit/frame/Z/texture verification and Vivado 2020.2
+  xc7a200tfbg676-1 OOC synthesis'
+exit_criteria:
+- Buildable standalone GPU RTL with per-file upstream SHA, MIT license attribution,
+  filelist and minimal interface contract
+- Separate upstream and ported test evidence (PASS/FAIL/BLOCKED, commands, pixel/Z
+  diffs, 15a resolution or explicit Hi-Z disable)
+- Tag RAM targeted verification and full standalone pixel core Vivado 2020.2 OOC resource/timing
+  report
+- 'VL CLI state, verification evidence, independent review and delivery receipt recorded;
+  candidate branch pushed and Issue #7 updated'
