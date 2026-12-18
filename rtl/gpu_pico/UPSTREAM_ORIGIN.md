@@ -44,7 +44,18 @@
 | `components/texture/detail/palette-lut/src/texture_palette_lut.sv` | `rtl/components/texture/detail/palette-lut/src/texture_palette_lut.sv` | MIT | 原样导入 |
 | `components/texture/detail/palette-lut/src/palette_slot_bram.sv` | `rtl/components/texture/detail/palette-lut/src/palette_slot_bram.sv` | MIT | 原样导入 |
 | `components/color-combiner/src/color_combiner.sv` | `rtl/components/color-combiner/src/color_combiner.sv` | MIT | 原样导入 |
-| `components/dither/src/dither.sv` | `rtl/components/dither/src/dither.sv` | MIT | 原样导入 |
+| `components/dither/src/dither.sv` | `rtl/components/dither/src/dither.sv` | MIT | `[Electrix-3D Port]` 将 Vivado 2020.2 忽略的 `initial` 矩阵赋值改为纯组合可综合 4×4 Bayer 查找表 |
 | `components/stipple/src/stipple.sv` | `rtl/components/stipple/src/stipple.sv` | MIT | 原样导入 |
 | `pico_gs_core_top.sv` | 新增（Electrix-3D 独立无 CPU 核心包装） | MIT/项目 | Task 02 新建单时钟独立像素核心顶层 |
 | `pico_gs_core.f` | 新增（Electrix-3D 源文件清单） | MIT/项目 | Task 02 新建有序编译/综合清单 |
+
+## 3. 复用上游单元测试平台来源（`sim/test/gpu_pico/unit/`）
+
+| 本仓路径（`sim/test/gpu_pico/unit/` 下） | 上游路径（`pico-gs@07eaf6c4`） | 许可 | 移植说明 |
+| --- | --- | --- | --- |
+| `tb_early_z.sv` | `rtl/components/early-z/tests/tb_early_z.sv` | MIT | 适配本仓文件清单路径 |
+| `tb_zbuf_uninit.sv` | `rtl/components/zbuf/tests/tb_zbuf_uninit.sv` | MIT | 适配本仓文件清单路径 |
+| `tb_color_tile_cache.sv` | `rtl/components/pixel-write/tests/tb_color_tile_cache.sv` | MIT | 适配本仓文件清单路径 |
+| `tb_dither.sv` | `rtl/components/dither/tests/tb_dither.sv` | MIT | 适配本仓文件清单路径 |
+| `tb_rasterizer.sv` | `rtl/components/rasterizer/tests/tb_rasterizer.sv` | MIT | 保留原 15a 非权威 lazy-fill 保护场景，新增 `hiz_auth_wr_en` 权威拒绝与 15b 回归 |
+| `tb_tag_bram.sv` | 新增（Electrix-3D） | MIT/项目 | Task 02 新建两处 Tag RAM 定向测试台 |

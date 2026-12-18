@@ -59,4 +59,8 @@ reporter = "exit_code"
 top = "tb_rasterizer"
 filelists = ["fpga/verilator/filelist/tb_pico_gs_rasterizer.f"]
 build_args = ["-sv", "--timing", "-Wall", "-Wno-fatal"]
+runtime_files = [
+  "rtl/gpu_pico/components/rasterizer/recip_area_init.hex",
+  "rtl/gpu_pico/components/rasterizer/recip_q_init.hex",
+]
 reporter = "exit_code"

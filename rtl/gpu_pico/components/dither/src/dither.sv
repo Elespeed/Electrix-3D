@@ -54,45 +54,31 @@ module dither (
     wire _unused_clk   = clk;
     wire _unused_rst_n = rst_n;
 
-    // ========================================================================
-    // Dither Matrix (256 entries x 8-bit, stored in EBR)
-    // ========================================================================
-    // 16x16 Bayer ordered dither matrix (placeholder — replace with blue noise
-    // when the final pattern is available). Values range [0, 255].
-
-    reg [7:0] dither_matrix [0:255];
-
-    // Initialize with 4x4 Bayer matrix tiled to 16x16
-    // Standard 4x4 Bayer threshold matrix (scaled to 0..255):
-    //   [  0, 128,  32, 160 ]
-    //   [192,  64, 224,  96 ]
-    //   [ 48, 176,  16, 144 ]
-    //   [240, 112, 208,  80 ]
-    integer init_x, init_y;
-    reg [7:0] bayer4x4 [0:15];
-
-    initial begin
-        // 4x4 Bayer matrix entries (row-major)
-        bayer4x4[0]  = 8'd0;   bayer4x4[1]  = 8'd128; bayer4x4[2]  = 8'd32;  bayer4x4[3]  = 8'd160;
-        bayer4x4[4]  = 8'd192; bayer4x4[5]  = 8'd64;  bayer4x4[6]  = 8'd224; bayer4x4[7]  = 8'd96;
-        bayer4x4[8]  = 8'd48;  bayer4x4[9]  = 8'd176; bayer4x4[10] = 8'd16;  bayer4x4[11] = 8'd144;
-        bayer4x4[12] = 8'd240; bayer4x4[13] = 8'd112; bayer4x4[14] = 8'd208; bayer4x4[15] = 8'd80;
-
-        // Tile the 4x4 matrix across the 16x16 matrix
-        for (init_y = 0; init_y < 16; init_y = init_y + 1) begin
-            for (init_x = 0; init_x < 16; init_x = init_x + 1) begin
-                dither_matrix[init_y * 16 + init_x] =
-                    bayer4x4[(init_y & 3) * 4 + (init_x & 3)];
-            end
-        end
+    // [Electrix-3D Port] 移除 Vivado 2020.2 综合忽略的 initial 阵列赋值，
+    // 改为纯组合可综合 4x4 Bayer 查找表（与原 16x16 平铺 4x4 矩阵完全等价）。
+    logic [7:0] dither_val;
+    always_comb begin
+        case ({frag_y[1:0], frag_x[1:0]})
+            4'd0:    dither_val = 8'd0;
+            4'd1:    dither_val = 8'd128;
+            4'd2:    dither_val = 8'd32;
+            4'd3:    dither_val = 8'd160;
+            4'd4:    dither_val = 8'd192;
+            4'd5:    dither_val = 8'd64;
+            4'd6:    dither_val = 8'd224;
+            4'd7:    dither_val = 8'd96;
+            4'd8:    dither_val = 8'd48;
+            4'd9:    dither_val = 8'd176;
+            4'd10:   dither_val = 8'd16;
+            4'd11:   dither_val = 8'd144;
+            4'd12:   dither_val = 8'd240;
+            4'd13:   dither_val = 8'd112;
+            4'd14:   dither_val = 8'd208;
+            4'd15:   dither_val = 8'd80;
+            default: dither_val = 8'd0;
+        endcase
     end
-
-    // ========================================================================
-    // Matrix Lookup
-    // ========================================================================
-
-    wire [7:0] matrix_addr = {frag_y, frag_x};
-    wire [7:0] dither_val  = dither_matrix[matrix_addr];
+    wire [1:0] _unused_frag_xy_hi = {frag_y[3:2], frag_x[3:2]};
 
     // ========================================================================
     // Dither Offset Calculation

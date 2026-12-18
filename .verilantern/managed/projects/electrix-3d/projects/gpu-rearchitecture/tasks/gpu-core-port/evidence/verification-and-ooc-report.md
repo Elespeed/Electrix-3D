@@ -79,7 +79,7 @@
 
 - **命令**：`vivado -mode batch -nojournal -nolog -source fpga/vivado/ooc/synth_pico_gs_core_ooc.tcl -tclargs <out_dir>`
 - **配置**：`top = pico_gs_core_top`、`part = xc7a200tfbg676-1`、`mode = out_of_context`、时钟约束 `core_clk = 50 MHz (20.000 ns)`（`fpga/vivado/ooc/pico_gs_core_ooc.xdc`）
-- **结果**：**`VIVADO_EXIT = 0`**，0 Error，0 Critical Warning，0 Latch，0 组合环，0 未解析原语（`PDPW16KD` 阻塞已彻底解除），`recip_q_init.hex` 与 `recip_area_init.hex` 均正确加载。
+- **结果**：**`VIVADO_EXIT = 0`**，0 Error，0 Critical Warning，0 Latch，0 组合环，0 未解析原语（`PDPW16KD` 阻塞已彻底解除），`dither.sv` 改为纯组合 4×4 Bayer 查找表后消除全部 100 条 `dither_matrix` 初始化告警，`recip_q_init.hex` 与 `recip_area_init.hex` 均正确加载。
 
 ### 4.1 综合时序估算（50 MHz OOC）
 
@@ -91,14 +91,14 @@
 
 | 实例 | 模块 | Total LUTs | Logic LUTs | LUTRAM | SRL | FFs | RAMB36E1 | RAMB18E1 | DSP48E1 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **`pico_gs_core_top` (总计)** | `(top)` | **17,445 (12.96%)** | 14,850 | 2,540 | 55 | **10,032 (3.73%)** | **10 (2.74%)** | **7 (0.96%)** | **18 (2.43%)** |
+| **`pico_gs_core_top` (总计)** | `(top)` | **17,471 (12.98%)** | 14,876 | 2,540 | 55 | **10,032 (3.73%)** | **10 (2.74%)** | **7 (0.96%)** | **18 (2.43%)** |
 | `u_rasterizer` | `rasterizer` | 7,876 | 7,448 | 428 | 0 | 4,258 | 8 | 2 | 11 |
 | `u_zbuf_tile_cache` | `zbuf_tile_cache` | 2,980 | 1,924 | 1,056 | 0 | 670 | 1 | 0 | 0 |
 | └ `u_tag0..3` (4×) | `zbuf_tag_bram` | 404 | 372 | **32 (8×4)** | 0 | 36 | **0** | **0** | 0 |
 | `u_color_tile_cache` | `color_tile_cache` | 2,805 | 1,749 | 1,056 | 0 | 594 | 1 | 0 | 0 |
 | └ `u_tag0..3` (4×) | `color_tile_tag_bram` | 325 | 293 | **32 (8×4)** | 0 | 36 | **0** | **0** | 0 |
 | `u_register_file` | `register_file` | 1,948 | 1,948 | 0 | 0 | 1,874 | 0 | 0 | 0 |
-| `u_pixel_pipeline` | `pixel_pipeline` | 1,337 | 1,315 | 0 | 22 | 1,771 | 0 | 5 | 0 |
+| `u_pixel_pipeline` | `pixel_pipeline` | 1,363 | 1,341 | 0 | 22 | 1,771 | 0 | 5 | 0 |
 | `u_color_combiner` | `color_combiner` | 169 | 136 | 0 | 33 | 300 | 0 | 0 | 7 |
 | `u_sram_arbiter` | `sram_arbiter` | 69 | 69 | 0 | 0 | 70 | 0 | 0 | 0 |
 | `(pico_gs_core_top)` 顶层胶水 | `(top)` | 263 | 263 | 0 | 0 | 495 | 0 | 0 | 0 |

@@ -57,7 +57,24 @@ def export_and_check(name, golden, gate_a, out):
     )
     color_ok = compare(color_path, golden / color_path.name)
     z_ok = compare(z_path, gate_a / z_path.name)
-    return color_ok and z_ok
+    raw_z_ok = True
+    ref_z16 = gate_a / f"{name}_zbuf.png.z16"
+    if not ref_z16.is_file():
+        ref_z16 = gate_a / f"{name}.z16"
+    if ref_z16.is_file():
+        got_z16_bytes = (out / f"{name}.z16").read_bytes()
+        ref_z16_bytes = ref_z16.read_bytes()
+        raw_z_ok = (got_z16_bytes == ref_z16_bytes)
+        diff_z16 = sum(
+            1 for a, b in zip(
+                struct.unpack(f"<{pixels}H", got_z16_bytes),
+                struct.unpack(f"<{pixels}H", ref_z16_bytes),
+            ) if a != b
+        ) if len(got_z16_bytes) == len(ref_z16_bytes) else pixels
+        print(f"{'PASS' if raw_z_ok else 'FAIL'} {name}.z16 diff_z16={diff_z16}")
+        print(f"  got_z16_sha256={hashlib.sha256(got_z16_bytes).hexdigest()}")
+        print(f"  ref_z16_sha256={hashlib.sha256(ref_z16_bytes).hexdigest()}")
+    return color_ok and z_ok and raw_z_ok
 
 
 if __name__ == "__main__":
