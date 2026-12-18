@@ -6,24 +6,24 @@
     "projects/engineering-foundation/status.json",
     "projects/frame-verification/status.json"
   ],
-  "status": "planned",
+  "status": "pending_acceptance",
   "healthy": true,
-  "source_fingerprint": "aa87aac41dcf2669f700aa5423d524d9f3e177e864880a696c0a0befb5f563cf",
+  "source_fingerprint": "53a66f40fb1155198df27d865550928e90bb5c87b6c809db5bfe40914c661fd0",
   "summary": {
-    "total_tasks": 3,
+    "total_tasks": 4,
     "direct_tasks": 0,
     "descendant_projects": 3,
     "execution_counts": {
-      "draft": 3
+      "pending_acceptance": 4
     },
     "acceptance_counts": {
-      "unknown": 3
+      "pending": 4
     },
     "integration_counts": {
-      "unknown": 3
+      "unknown": 4
     },
     "resource_counts": {
-      "unrecorded": 3
+      "unrecorded": 4
     },
     "nodes": {
       "total": 0,
@@ -60,20 +60,20 @@
       },
       "engineering-foundation": {
         "title": "engineering-foundation",
-        "status": "planned",
+        "status": "pending_acceptance",
         "healthy": true,
-        "total_tasks": 3,
+        "total_tasks": 4,
         "execution_counts": {
-          "draft": 3
+          "pending_acceptance": 4
         },
         "acceptance_counts": {
-          "unknown": 3
+          "pending": 4
         },
         "integration_counts": {
-          "unknown": 3
+          "unknown": 4
         },
         "resource_counts": {
-          "unrecorded": 3
+          "unrecorded": 4
         },
         "nodes": {
           "total": 0,

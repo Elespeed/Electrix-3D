@@ -7,3 +7,4 @@ tasks:
 - tasks/baseline-audit/task.yaml
 - tasks/baseline-consolidation/task.yaml
 - tasks/verilantern-integration/task.yaml
+- tasks/foundation-closeout/task.yaml
