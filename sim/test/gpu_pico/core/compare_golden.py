@@ -57,11 +57,13 @@ def export_and_check(name, golden, gate_a, out):
     )
     color_ok = compare(color_path, golden / color_path.name)
     z_ok = compare(z_path, gate_a / z_path.name)
-    raw_z_ok = True
     ref_z16 = gate_a / f"{name}_zbuf.png.z16"
     if not ref_z16.is_file():
         ref_z16 = gate_a / f"{name}.z16"
-    if ref_z16.is_file():
+    if not ref_z16.is_file():
+        print(f"FAIL {name}.z16 missing reference z16 in {gate_a}")
+        raw_z_ok = False
+    else:
         got_z16_bytes = (out / f"{name}.z16").read_bytes()
         ref_z16_bytes = ref_z16.read_bytes()
         raw_z_ok = (got_z16_bytes == ref_z16_bytes)
