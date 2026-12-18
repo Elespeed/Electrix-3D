@@ -4,19 +4,24 @@
   "task_id": "gpu-core-port",
   "protocol": "review_history_v1",
   "reviewer": "codex/gpt-6.2-sol:medium",
-  "verdict": "fail",
+  "verdict": "approve_with_limitations",
   "findings": [],
   "open_findings": [],
   "resolved_findings": [],
   "open_blocking_count": 0,
-  "limitations": [],
+  "limitations": [
+    "Round 3 targeted delta review of 332bc7c7..379b5cfa; full Gate A/C/OOC verified in Round 2",
+    "Vivado 2020.2 OOC timing (+2.135 ns WNS @ 50 MHz) is module-level synthesis only, not full-chip P&R",
+    "Original upstream Gate A harness Z-exporter (128-set bug) remains FAIL; corrected 32-set Z16 matches 0/507904 diffs",
+    "Rust digital twin (cargo test) remains BLOCKED (no rustc/cargo); task state remains planned due to repo policy execution_not_authorized"
+  ],
   "evidence_sha256": {},
-  "summary": "Round 2 independent review of candidate 332bc7c7: 2 remaining blocking findings (RENDER_MODE[15:13] vs [4:2] + Hi-Z reverse-Z qualification in contract; compare_golden.py raw_z_ok must fail when reference z16 is missing).",
+  "summary": "Round 3 targeted independent review of frozen candidate 379b5cfa: approve_with_limitations, 0 blocking findings remaining.",
   "git": {
-    "head_commit": "332bc7c7285133ac866a43c9c82659d40e872ec2",
-    "candidate_commit": "332bc7c7285133ac866a43c9c82659d40e872ec2",
-    "candidate_tree": "03022de25b5d781e22d5246ba0e2a6e3a1758bf2",
-    "source_snapshot_sha256": "aa801b1cf63a1b0a3a063c3abde185b11808f40841276b5513e69d80d32d45c2",
+    "head_commit": "379b5cfa59cfcf70cfddb3acbdca594169999798",
+    "candidate_commit": "379b5cfa59cfcf70cfddb3acbdca594169999798",
+    "candidate_tree": "e9f31666afde56369562b1dca7baa36b7258e28a",
+    "source_snapshot_sha256": "8335db215a894b13d2dcbee7ff60e44cf15ee0c83c4683cdc59ea43edcfef50f",
     "branch": "gpu-rearchitecture/task02-gpu-core-port",
     "clean": true,
     "source_clean": true,
@@ -25,10 +30,10 @@
     "dirty_delivery_paths": [],
     "status_ok": true
   },
-  "recorded_at": "2026-12-18T11:17:21.169956+00:00",
+  "recorded_at": "2026-12-18T11:21:04.260303+00:00",
   "authoritative_source": "evidence/review-history.jsonl",
   "history_status": "complete",
-  "event_count": 2,
-  "latest_event_id": "rev-8af9eca5ca97419eaf4cde0b224ce0b7",
-  "review_round": 2
+  "event_count": 3,
+  "latest_event_id": "rev-857f2d995f2947c4b89ba64771dee962",
+  "review_round": 3
 }
