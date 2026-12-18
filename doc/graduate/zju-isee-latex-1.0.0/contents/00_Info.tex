@@ -1,0 +1,24 @@
+% 页首的 \vspace* 之前会先留出 \topskip，这里扣除它，使题目行的位置固定
+\vspace*{\dimexpr 10pt-7.84bp-\topskip\relax}
+{\noindent\setfont{4}{1.5}\bfseries 一、题目：\ProjectName\par}
+\vspace{11.70bp}
+{\noindent\setfont{4}{1.5}\bfseries 二、指导教师对文献综述、开题报告、外文翻译的具体要求\par}
+\vspace{7.8bp}
+
+% 在这里填写指导教师的具体要求（待按学院教务系统下发的正式任务书核对替换）。
+\begin{enumerate}[label=\arabic*., leftmargin=2em]
+    \item 文献综述：系统调研面向 FPGA 及资源受限平台的 GPU 体系结构、三角形光栅化遍历算法、分层覆盖判定与像素写入流水线优化方法，梳理国内外研究进展与现存瓶颈，形成不少于 4000 字的文献综述（参考文献不少于 11 篇，其中外文文献不少于 5 篇，近 5 年文献不少于 3 篇）。
+    \item 开题报告：在明确课题研究背景与意义的基础上，阐述面向 FPGA 的 GPU 子系统构建与 SoC 集成方案、几何特征感知的自适应三角形光栅化与 Span/像素写入协同优化技术路线、公平对照与消融实验设计、可行性分析、阶段进度安排及预期目标，正文不少于 4500 字。
+    \item 外文翻译：选取与本课题密切相关的近年外文学术文献进行忠实、准确的全文翻译，译文中文正文不少于 3500 字，并附完整外文原文及规范出处信息。
+\end{enumerate}
+
+\noindent{\CJKfamily{simsun}\zihao{5}（注：以上要求为依据课题规划拟定的初稿占位内容，最终提交前请对照学院教务系统下发的指导教师正式要求逐项核对替换。）}
+
+\vfill
+\begin{samepage}
+{\iseeformlatin\iseeformsize{12}\bfseries
+\noindent\hspace*{218.79bp}指导教师（签名）\rule[-2.28bp]{89.9bp}{0.60bp}\par
+\vspace{-1.95bp}
+\noindent\hspace*{315.53bp}\iseedate{\ReportDate}\par}
+\end{samepage}
+\vspace*{75.03bp}

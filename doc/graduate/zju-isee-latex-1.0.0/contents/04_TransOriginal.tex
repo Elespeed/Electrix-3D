@@ -1,0 +1,18 @@
+\iseepart{外文原文}
+
+\pagestyle{originalPage}
+
+% 首页随标题一起排入，后续页按原顺序插入。
+% 原文 PDF 保存在本地 ref_essay 目录，不推入公开 Git；本地编译时通过相对路径自动附入学校提交 PDF。
+\newcommand{\OriginalFile}{../ref_essay/A tile/CuRast_Cuda-Based Software Rasterization for Billions of Triangles.pdf}
+\IfFileExists{\OriginalFile}{%
+    \noindent\makebox[\linewidth][c]{\includegraphics[
+        page=1,width=\linewidth,height=.90\textheight,keepaspectratio
+    ]{\OriginalFile}}
+    \ifnum\XeTeXpdfpagecount "\OriginalFile" >1\relax
+        \includepdf[pages=2-,noautoscale,width=\textwidth,height=\textheight,keepaspectratio,pagecommand={\thispagestyle{originalPage}}]{\OriginalFile}
+    \fi
+}{%
+    \vspace{2em}
+    \noindent{\CJKfamily{simsun}\zihao{-4}（提示：当前构建环境中未找到本地外文原文 PDF 文件 \texttt{\OriginalFile}。依据仓库版权合规约定，第三方论文原文 PDF 仅保存于本地 \texttt{doc/graduate/ref\_essay/} 目录而不推入公开 Git。请在本地放置该文件后重新执行 \texttt{latexmk -xelatex main.tex} 即可自动附入完整 12 页原文。）}
+}

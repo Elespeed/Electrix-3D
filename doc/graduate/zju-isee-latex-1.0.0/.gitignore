@@ -1,0 +1,18 @@
+# XeLaTeX / latexmk
+*.aux
+*.log
+*.toc
+*.out
+*.xdv
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*.synctex.gz
+missfont.log
+
+# 本地字体
+/assets/fonts/Fangsong.ttf
+
+# macOS
+.DS_Store

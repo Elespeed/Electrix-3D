@@ -1,0 +1,10 @@
+schema_version: 1
+kind: documentation-task
+id: graduate-proposal
+project_id: electrix-3d
+title: Graduation Proposal 3-in-1 (Adaptive Triangle Rasterization)
+depends_on: []
+prompt: prompt.md
+state: state.json
+objectives: []
+exit_criteria: []
