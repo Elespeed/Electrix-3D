@@ -54,4 +54,7 @@ report_clocks -file "$out_dir/${top}_clocks.rpt"
 report_cdc -file "$out_dir/${top}_cdc.rpt"
 report_cdc -details -file "$out_dir/${top}_cdc_details.rpt"
 report_bus_skew -file "$out_dir/${top}_bus_skew.rpt"
-puts "OOC_SYNTH_DONE: top=$top part=$part out_dir=$out_dir"
+if {[catch {exec git rev-parse HEAD} git_sha]} {
+    set git_sha "unknown"
+}
+puts "OOC_SYNTH_DONE: top=$top part=$part git_sha=$git_sha out_dir=$out_dir"

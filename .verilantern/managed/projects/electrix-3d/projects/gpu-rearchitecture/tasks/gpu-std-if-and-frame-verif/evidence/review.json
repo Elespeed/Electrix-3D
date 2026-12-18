@@ -11,14 +11,14 @@
   "open_blocking_count": 0,
   "limitations": [],
   "evidence_sha256": {
-    "evidence/verification-and-ooc-report.md": "afbc7a7b77ccd0e5f5b597b54ba0b3724e1a58f13d8b8155543f718b04be969e"
+    "evidence/verification-and-ooc-report.md": "d6d6771dc8e2c8893a4b1c9bb4cce3da947982c789a873051d1d3cc88e07a6cc"
   },
-  "summary": "Round 1 independent review of 698873f3: fail due to AXI RREADY->ARREADY combinational path, missing physical CDC max_delay/bus_skew constraints and endpoint details, and frozen-source evidence binding",
+  "summary": "Round 2 independent review of 698ceadd: fail. Finding #1 closed; rd_gray bus_skew missed synthesized MSB rd_bin_reg[1] and CDC/report numbers need exact frozen-source binding.",
   "git": {
-    "head_commit": "698873f36358bcc89248d3832298a679b475f108",
-    "candidate_commit": "698873f36358bcc89248d3832298a679b475f108",
-    "candidate_tree": "d2cbddd9314a7723ceec3ef1f196748314290f95",
-    "source_snapshot_sha256": "dc2255e62fd9ad92fc4283635882269e49dd798a89c73a1f3e95fbb67f9b0b88",
+    "head_commit": "698ceadd5fd3c30c86c5ae3fd2ce7587d7e8be8e",
+    "candidate_commit": "698ceadd5fd3c30c86c5ae3fd2ce7587d7e8be8e",
+    "candidate_tree": "9e4d2fb66e4536a9a42382369880932c19489fa0",
+    "source_snapshot_sha256": "347aeebcb714553b3c5aecd955c2d3d24239a45810fbf86ef12926f2f4a8a51c",
     "branch": "gpu-rearchitecture/task03-gpu-std-if-and-frame-verif",
     "clean": true,
     "source_clean": true,
@@ -27,10 +27,10 @@
     "dirty_delivery_paths": [],
     "status_ok": true
   },
-  "recorded_at": "2026-12-18T13:59:43.411308+00:00",
+  "recorded_at": "2026-12-18T14:11:36.441532+00:00",
   "authoritative_source": "evidence/review-history.jsonl",
   "history_status": "complete",
-  "event_count": 1,
-  "latest_event_id": "rev-494cb79708114b2e8ec540153014bf89",
-  "review_round": 1
+  "event_count": 2,
+  "latest_event_id": "rev-ba6695c1f3bd4bc5aa12e3c15564c418",
+  "review_round": 2
 }

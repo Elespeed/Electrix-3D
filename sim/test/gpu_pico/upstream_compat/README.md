@@ -23,15 +23,12 @@ git -C "<OUT_DIR>/pico-gs" checkout 07eaf6c4d1b221e5bf7efba1b6778a90ddd1932f
 git -C "<OUT_DIR>/pico-gs" apply "<REPO_ROOT>/sim/test/gpu_pico/upstream_compat/harness_zbuf_32set_export.patch"
 export CPLUS_INCLUDE_PATH="<REPO_ROOT>/sim/test/gpu_pico/upstream_compat/compat_include:<OUT_DIR>/pico-gs/rtl/tb${CPLUS_INCLUDE_PATH:+:$CPLUS_INCLUDE_PATH}"
 
-# 3. 经 Verilator 5.048 编译上游 harness 并运行 golden 场景
-verilator --cc --exe --build -j 4 --top-module gpu_top \
-  -Mdir "<OUT_DIR>/obj" -Wno-fatal \
-  -CFLAGS "-std=c++20 -I<REPO_ROOT>/sim/test/gpu_pico/upstream_compat/compat_include -I<OUT_DIR>/pico-gs/rtl/tb" \
-  -f "<OUT_DIR>/pico-gs/rtl/gpu_top.f" "<OUT_DIR>/pico-gs/rtl/tb/harness.cpp"
-
+# 3. 经上游构建入口（integration/Makefile 或 Verilator 5.048）编译上游 harness 并运行 golden 场景
+#    （具体 SV 源清单以固定提交 07eaf6c4 内的 integration/ 构建脚本为准）
 cd "<OUT_DIR>/pico-gs/integration"
-"<OUT_DIR>/obj/Vgpu_top" depth_test "<OUT_DIR>/ver_011_depth_test.png" --zbuf "<OUT_DIR>/ver_011_depth_test_zbuf.png"
-"<OUT_DIR>/obj/Vgpu_top" textured_cube "<OUT_DIR>/ver_014_textured_cube.png" --zbuf "<OUT_DIR>/ver_014_textured_cube_zbuf.png"
+# 编译生成 Vgpu_top 后，分别运行两条 golden 场景：
+# "<OUT_DIR>/obj/Vgpu_top" depth_test "<OUT_DIR>/ver_011_depth_test.png" --zbuf "<OUT_DIR>/ver_011_depth_test_zbuf.png"
+# "<OUT_DIR>/obj/Vgpu_top" textured_cube "<OUT_DIR>/ver_014_textured_cube.png" --zbuf "<OUT_DIR>/ver_014_textured_cube_zbuf.png"
 ```
 
 ## 预期原始 Z16 参考校验（固定提交 `07eaf6c4`）

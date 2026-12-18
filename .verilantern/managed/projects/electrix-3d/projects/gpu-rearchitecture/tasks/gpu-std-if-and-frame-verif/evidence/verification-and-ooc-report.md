@@ -5,7 +5,7 @@
 - **工具链实测版本**：
   - WSL Ubuntu 22.04：`Verilator 5.048 2026-04-26 rev v5.048`、`g++ 11.4.0`、`vl`（VeriLantern `73c96c7b`）
   - Windows：`Vivado v.2020.2 (win64) Build 3064766`
-- **隔离综合报告目录**：`<VL_WORKSPACE>/upstream-eval/task03-vivado-ooc/`（主仓库内零原始大日志、零二进制产物）
+- **隔离综合报告目录**：`<VL_WORKSPACE>/upstream-eval/task03-vivado-ooc-r4/`（主仓库内零原始大日志、零二进制产物；冻结源码回执及 Vivado 退出码记录在同一隔离目录）
 
 ---
 
@@ -28,7 +28,7 @@
 | VeriLantern 目标 | 测试平台 | 实测检查 / 覆盖摘要 | 状态 |
 | --- | --- | --- | :---: |
 | `gpu_subsystem_vram` | `sim/test/gpu_subsystem/gpu_subsystem_vram_tb.sv` | **197,602 / 0**：密集映射校验向量、不可见裁剪、16-bit 突发与 32-bit 单拍、24 次预期 `vram_fault_pulse`、同址 RMW、单/双页与 Z16 清屏、并发扫描前页 76,800 像素零冲突 | **PASS** |
-| `gpu_subsystem_axi` | `sim/test/gpu_subsystem/gpu_subsystem_axi_tb.sv` | **101,557 / 0**：复位门禁、AW/W 乱序与 B/R 背压、WSTRB、非法访问、原子快照、16 种深度模式全遍历（`BAD_Z_MODE`）、FIFO 16 项满（第 17 条 `SLVERR + FIFO_FULL`）、58 命令退休、2 次 PRESENT、执行期错误恢复与 IRQ/W1C | **PASS** |
+| `gpu_subsystem_axi` | `sim/test/gpu_subsystem/gpu_subsystem_axi_tb.sv` | **126,895 / 0**：复位门禁、AW/W 乱序与 B/R 背压、旧读响应阻塞与 `RREADY->ARREADY` 无组合路径连续读断言、WSTRB、非法访问、原子快照、16 种深度模式全遍历（`BAD_Z_MODE`）、FIFO 16 项满（第 17 条 `SLVERR + FIFO_FULL`）、58 命令退休、2 次 PRESENT、执行期错误恢复与 IRQ/W1C | **PASS** |
 | `gpu_subsystem_frame_sync` | `sim/test/gpu_subsystem/gpu_subsystem_frame_tb.sv` | **23 / 23（`SEED=1`，50/25 MHz 同源）**：681 条 AXI 命令、两帧全 76,800 RGB565 + 76,800 Z16 零差异、640×480 RGB332 307,200 像素零差异、前页扫描期间渲染后页零撕裂、故障注入与自动恢复 | **PASS** |
 | `gpu_subsystem_frame_async` | `sim/test/gpu_subsystem/gpu_subsystem_frame_tb.sv` (`+ASYNC_CLOCKS`) | **23 / 23（`SEED=1`，50/~25.38 MHz 异步偏频）**：全部 RGB565 / Z16 / RGB332 CRC32 与同步模式逐位一致、跨域握手与故障恢复全部通过 | **PASS** |
 | `pico_gs_tag_bram_smoke` | `sim/test/gpu_pico/unit/tb_tag_bram.sv` | 既有核心回归（144 / 0） | **PASS** |
@@ -73,10 +73,10 @@
 
 | 实例 | 模块 | Total LUTs | Logic LUTs | LUTRAM | SRL | FFs | RAMB36E1 | RAMB18E1 | DSP48E1 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **`gpu_subsystem_top` (总计)** | `(top)` | **22,268 (16.54%)** | 20,626 | 1,588 | 54 | **13,913 (5.17%)** | **142** | **8** | **18 (2.43%)** |
+| **`gpu_subsystem_top` (总计)** | `(top)` | **22,272 (16.55%)** | 20,630 | 1,588 | 54 | **13,913 (5.17%)** | **142** | **8** | **18 (2.43%)** |
 | `u_core` | `pico_gs_core_top` | 16,789 | 15,219 | 1,516 | 54 | 9,729 | 10 | 7 | 18 |
 | `u_vram` | `gpu_vram_bram_backend` | 4,447 | 4,447 | 0 | 0 | 147 | **132** | 0 | 0 |
-| `u_axi_if` | `gpu_axi_lite_if` | 474 | 474 | 0 | 0 | 554 | 0 | 0 | 0 |
+| `u_axi_if` | `gpu_axi_lite_if` | 478 | 478 | 0 | 0 | 554 | 0 | 0 | 0 |
 | `u_cmd_fifo` | `gpu_cmd_fifo` | 91 | 19 | 72 | 0 | 13 | 0 | 0 | 0 |
 | `u_scanout` (含 `u_line_fifo`) | `gpu_scanout_top` | 446 | 446 | 0 | 0 | 476 | 0 | **1** | 0 |
 
@@ -93,11 +93,12 @@
 | `core_clk -> pixel_clk` | 20.000 (`-datapath_only`) | **+13.742** | **0.000** | **0** (162) | — | 实测最大物理延迟 6.258 ns |
 
 - **CDC 约束与端点归因（`report_cdc -details` 共 372 端点，`No ASYNC_REG = 0`）**：
-  - XDC 已移除屏蔽优先级的 `set_clock_groups -asynchronous`，对全部跨域路径施加 `set_max_delay -datapath_only 20.000` 并对 3 组 Gray 指针总线（`wr_gray`、`rd_gray`、`underflow_gray`）施加 `set_bus_skew 10.000`；
-  - `CDC-3`（9 项）：单 bit 2-FF `ASYNC_REG` 同步器（`init`、`present`、`frame`、`frame_ack`、`snap`、`snap_ack`、`core_up`）；
-  - `CDC-6`（2 项）：Gray 编码指针 2-FF `ASYNC_REG` 同步器；
+  - XDC 已移除屏蔽优先级的 `set_clock_groups -asynchronous`，对全部跨域路径施加 `set_max_delay -datapath_only 20.000` 并对 3 组 Gray 指针总线（`wr_gray`、`rd_gray` 含归并后的 `rd_bin_reg[1]`、`underflow_gray`）按源时钟域施加 `set_bus_skew 10.000`，三组 `report_bus_skew` 均全部 MET；
+  - `CDC-3`（9 项）：单 bit 2-FF `ASYNC_REG` 同步器（含 `rd_gray_meta_reg[1:0]` 两读指针位及 `init`、`present`、`frame`、`frame_ack`、`snap`、`snap_ack`、`core_up`）；
+  - `CDC-6`（2 项）：多 bit Gray 编码指针 2-FF `ASYNC_REG` 同步器（`wr_gray`、`underflow_gray`）；
   - `CDC-15`（66 项）：握手门控的诊断快照寄存器（`snap_min[1:0]`、`snap_latency[31:0]`、`snap_underflow[31:0]` → `diag_*`），仅在 `snap_ack` 2-FF 同步边沿由 CE 门控采样；
-  - `CDC-1`（211 项）与 `CDC-13`（80 项）：握手门控的稳定邮箱载荷（`frame_cmd_open/page/swap`、`present_page_hold`、`slot_y[0:1]`）及行 FIFO SDP BRAM（`pixels`），均在发送端保持稳定并由 2-FF 同步控制事件门控后采样，且物理延迟 ≤ 6.26 ns ≪ 20.0 ns；
+  - `CDC-1`（211 项）：握手门控的稳定邮箱载荷（`frame_cmd_open/page/swap`、`present_page_hold`、`slot_y[0:1]` 等），均在发送端保持稳定并由 2-FF 同步控制事件门控后采样，且物理延迟 ≤ 6.26 ns ≪ 20.0 ns；
+  - `CDC-13`（80 项）：其中 76 项为 `frame_cmd_open` 门控 VRAM 双色页 BRAM 扫描口 `ENBWREN`（仅在 OPEN 同步建立后使能读），其余 4 项为行 FIFO `pixels` SDP BRAM（由 Gray 指针所有权保证读写槽互斥）；
   - `CDC-11`（2 项）：复位单调就绪标志 `pixel_up_reg` 扇出至两处独立 2-FF `ASYNC_REG` 同步器（单调 0→1 仅跳变一次，无多 bit 相关性）。
 - 整机 P&R、板级 I/O 约束及布线后 `report_bus_skew` 实测留待 Task 04。
 

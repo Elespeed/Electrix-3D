@@ -10,7 +10,8 @@ create_clock -name pixel_clk -period 40.000 [get_ports pixel_clk]
 set_max_delay -datapath_only -from [get_clocks core_clk] -to [get_clocks pixel_clk] 20.000
 set_max_delay -datapath_only -from [get_clocks pixel_clk] -to [get_clocks core_clk] 20.000
 
-# Gray 编码指针与事件计数器的位间偏斜严格限制在半个快时钟周期（10.0 ns）内，避免跨越多个状态。
-set_bus_skew -from [get_cells -hier -filter {NAME =~ *u_line_fifo/wr_gray_reg*}] -to [get_cells -hier -filter {NAME =~ *u_line_fifo/wr_gray_meta_reg*}] 10.000
-set_bus_skew -from [get_cells -hier -filter {NAME =~ *u_line_fifo/rd_gray_reg*}] -to [get_cells -hier -filter {NAME =~ *u_line_fifo/rd_gray_meta_reg*}] 10.000
-set_bus_skew -from [get_cells -hier -filter {NAME =~ *u_scanout/underflow_gray_reg*}] -to [get_cells -hier -filter {NAME =~ *u_scanout/underflow_meta_reg*}] 10.000
+# Gray 编码指针与事件计数器的位间偏斜严格限制在半个快时钟周期（10.0 ns）内。
+# 源端按源时钟域匹配，避免 Vivado 将 Gray 高位归并至二进制计数器寄存器（如 rd_bin_reg[1]）时漏选端点。
+set_bus_skew -from [get_clocks core_clk] -to [get_cells -hier -filter {NAME =~ *u_line_fifo/wr_gray_meta_reg*}] 10.000
+set_bus_skew -from [get_clocks pixel_clk] -to [get_cells -hier -filter {NAME =~ *u_line_fifo/rd_gray_meta_reg*}] 10.000
+set_bus_skew -from [get_clocks pixel_clk] -to [get_cells -hier -filter {NAME =~ *u_scanout/underflow_meta_reg*}] 10.000
