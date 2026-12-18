@@ -11,14 +11,14 @@
   "open_blocking_count": 0,
   "limitations": [],
   "evidence_sha256": {
-    "evidence/verification-and-ooc-report.md": "d6d6771dc8e2c8893a4b1c9bb4cce3da947982c789a873051d1d3cc88e07a6cc"
+    "evidence/verification-and-ooc-report.md": "502e89d9c46bf817fb1a9ecf3b5c59a08fe4bdffdb0002c09760d527614d2b28"
   },
-  "summary": "Round 2 independent review of 698ceadd: fail. Finding #1 closed; rd_gray bus_skew missed synthesized MSB rd_bin_reg[1] and CDC/report numbers need exact frozen-source binding.",
+  "summary": "Round 3 independent review of a4b0a810: fail. Finding #2 closed (all 3 Gray bus_skew MET); only remaining blocker is git_sha=unknown in vivado_ooc.log due to WSL worktree gitdir under Windows Vivado.",
   "git": {
-    "head_commit": "698ceadd5fd3c30c86c5ae3fd2ce7587d7e8be8e",
-    "candidate_commit": "698ceadd5fd3c30c86c5ae3fd2ce7587d7e8be8e",
-    "candidate_tree": "9e4d2fb66e4536a9a42382369880932c19489fa0",
-    "source_snapshot_sha256": "347aeebcb714553b3c5aecd955c2d3d24239a45810fbf86ef12926f2f4a8a51c",
+    "head_commit": "a4b0a810194236db45a2da4884d080bad8f44c6c",
+    "candidate_commit": "a4b0a810194236db45a2da4884d080bad8f44c6c",
+    "candidate_tree": "f07800240d612da5732b14bbf3c76eecb484ce29",
+    "source_snapshot_sha256": "8c061ff9f381eff68433537b80ab8a9646729237edb3f56d5348fd6880d8b88f",
     "branch": "gpu-rearchitecture/task03-gpu-std-if-and-frame-verif",
     "clean": true,
     "source_clean": true,
@@ -27,10 +27,10 @@
     "dirty_delivery_paths": [],
     "status_ok": true
   },
-  "recorded_at": "2026-12-18T14:11:36.441532+00:00",
+  "recorded_at": "2026-12-18T14:20:20.830095+00:00",
   "authoritative_source": "evidence/review-history.jsonl",
   "history_status": "complete",
-  "event_count": 2,
-  "latest_event_id": "rev-ba6695c1f3bd4bc5aa12e3c15564c418",
-  "review_round": 2
+  "event_count": 3,
+  "latest_event_id": "rev-cda0146fe3f44840ba59ecb5f235dcdf",
+  "review_round": 3
 }

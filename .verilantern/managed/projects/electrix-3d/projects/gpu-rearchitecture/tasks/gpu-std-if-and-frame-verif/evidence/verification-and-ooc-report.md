@@ -5,7 +5,7 @@
 - **工具链实测版本**：
   - WSL Ubuntu 22.04：`Verilator 5.048 2026-04-26 rev v5.048`、`g++ 11.4.0`、`vl`（VeriLantern `73c96c7b`）
   - Windows：`Vivado v.2020.2 (win64) Build 3064766`
-- **隔离综合报告目录**：`<VL_WORKSPACE>/upstream-eval/task03-vivado-ooc-r4/`（主仓库内零原始大日志、零二进制产物；冻结源码回执及 Vivado 退出码记录在同一隔离目录）
+- **隔离综合报告目录**：`<VL_WORKSPACE>/upstream-eval/task03-vivado-ooc-final/`（主仓库内零原始大日志、零二进制产物；冻结源码回执及 Vivado 退出码记录在同一隔离目录）
 
 ---
 
