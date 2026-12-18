@@ -7,7 +7,10 @@
     {\zihao{5} 维也纳工业大学（TU Wien）}
 \end{center}
 
-\noindent{\CJKfamily{simsun}\zihao{5}\textbf{原文出处与许可说明}：Sch\"utz M, Lipp L, Kristmann E, Wimmer M. CuRast: Cuda-Based Software Rasterization for Billions of Triangles. \textit{Computer Graphics Forum}, 2026, 45(4): e70538, DOI: \texttt{10.1111/cgf.70538}。本译文依据作者公开预印本版本（\texttt{arXiv:2604.21749v2 [cs.GR]}，2026 年 4 月 24 日）全文忠实翻译，仅用于本科毕业设计学术翻译与学习交流，遵循原出处署名规范；原论文 PDF 不随公开代码仓库再分发，附于提交学校的“外文原文”部分供核对。}
+\noindent{\CJKfamily{simsun}\zihao{5}\textbf{原文出处与许可声明}：Sch\"utz M, Lipp L, Kristmann E, Wimmer M. CuRast: Cuda-Based Software Rasterization for Billions of Triangles. \textit{Computer Graphics Forum}, 2026, 45(4): e70538, DOI: \url{10.1111/cgf.70538}。本译文严格依据作者于 arXiv 公开的 v2 版本（\url{https://arxiv.org/abs/2604.21749v2}，2026 年 4 月 24 日，共 11 页）全文忠实翻译；该版本经核验采用 \textbf{Creative Commons Attribution-ShareAlike 4.0 International（CC BY-SA 4.0）} 许可发布（\url{https://creativecommons.org/licenses/by-sa/4.0/}），允许在署名并以相同方式共享的前提下进行翻译与公开分发。本中文衍生译文同样遵循 CC BY-SA 4.0 许可；原文图像均附于文末“外文原文”部分对应页码，译文保留全部图注、完整数据表（表 1--5）、公式与原语言参考文献列表。}
+
+\vspace{4pt}
+\noindent{\CJKfamily{simsun}\zihao{5}\textbf{图 1（原图见文末外文原文第 1 页 Fig. 1）：}在 RTX 5090 上对 Zorah 数据集执行暴力渲染。38.8 GB 几何数据自 SSD 加载、压缩至 21.7 GB、传输至 GPU 并准备就绪共耗时 6.6 秒。总计 189 亿个三角形；经视锥剔除后可见 135 亿个三角形。在启用屏幕空间环境光遮蔽（SSAO）与眼穹光照（Eye-Dome Lighting）的条件下，以 67.3 毫秒渲染至 3840$\times$2160 帧缓冲。}
 
 \vspace{6pt}
 
@@ -88,7 +91,9 @@ PS4 游戏《Dreams》[Eva15] 借助这一附加负载构建了高效的笔触/�
 
 \subsubsection{可见性缓冲}
 
-可见性缓冲渲染与基于 G-Buffer 的延迟着色密切相关：二者均先光栅化全部几何，再将昂贵的着色计算推迟至全屏解析通道，使其仅作用于最终可见片元。区别在于，延迟渲染需要创建多个（或压缩打包的）渲染目标以存储着色所需的各类属性（如反照率、法线、材质标识、粗糙度等），而可见性缓冲在每个像素中仅存储可见网格与三角形的编号，并在全屏解析通道中依据该编号获取全部着色数据。
+可见性缓冲渲染与基于 G-Buffer 的延迟着色密切相关：二者均先光栅化全部几何，再将昂贵的着色计算推迟至全屏解析通道，使其仅作用于最终可见片元。区别在于，延迟渲染需要创建多个（或压缩打包的）渲染目标以存储着色所需的各类属性（如反照率、法线、材质标识、粗糙度等），而可见性缓冲在每个像素中仅存储可见网格与三角形的编号，并在全屏解析通道中依据该编号获取全部着色数据（参见图 2）。
+
+\noindent{\CJKfamily{simsun}\zihao{5}\textbf{图 2（原图见文末外文原文第 4 页 Fig. 2）：}延迟着色会创建包含着色通道所需各类属性的 G-Buffer；可见性缓冲仅存储三角形索引。}
 
 Nanite [KSW21] 在广泛部署的商业游戏引擎中验证了结合可见性缓冲的软件光栅化的高效性与可行性。它分配 30 位存储深度、34 位负载存储三角形 ID，其中三角形 ID 又划分为 27 位簇索引与 7 位簇内三角形索引，从而可寻址 1.34 亿个簇及每簇 128 个三角形。可见性缓冲的一大优势在于显著降低几何光栅阶段的显存带宽压力，因为光栅阶段仅需读取顶点索引与位置坐标，无需加载 UV 坐标、法线或纹理（除非其影响顶点位置，如凹凸或高度贴图）；相比之下，传统延迟渲染仍会为大量最终不可见的片元读取属性数据。此外，可见性缓冲还天然附带对象拾取（Object Picking）能力。
 
@@ -96,7 +101,9 @@ Nanite [KSW21] 在广泛部署的商业游戏引擎中验证了结合可见性�
 
 \subsection{方法}
 
-本文方法完全在 CUDA 中绘制海量三角形模型，支持索引网格、实例化、纹理或顶点颜色、Mipmap 以及海量小三角形与大三角形混合渲染；同时还实验了 8 至 32 位压缩/量化索引以及 16 位定点精度顶点坐标。
+本文方法完全在 CUDA 中绘制海量三角形模型，支持索引网格、实例化、纹理或顶点颜色、Mipmap 以及海量小三角形与大三角形混合渲染；同时还实验了 8 至 32 位压缩/量化索引以及 16 位定点精度顶点坐标（三个光栅化阶段如图 3 所示）。
+
+\noindent{\CJKfamily{simsun}\zihao{5}\textbf{图 3（原图见文末外文原文第 4 页 Fig. 3）：}光栅化阶段示意（像素按迭代计数器着色）。阶段 1：单个线程遍历三角形包围盒内的全部采样位置；阶段 2：一个线程束（32 个线程）遍历包围盒内的全部采样点；阶段 3：一个工作组（64 个线程）遍历 64$\times$64 像素块内的全部采样点以光栅化三角形的一部分。}
 
 由于本文主要面向包含数亿至数十亿小三角形的海量模型，方法首先以“每个三角形一个线程”启动 CUDA 核函数，假定单个线程即可快速完成小三角形光栅化，且同一线程束（Warp）内的多个线程因处理尺寸相近的三角形而负载均衡。当然，这一假设在面对较大三角形时会频繁失效，因此我们额外实现了两个阶段分别处理中等与大尺寸三角形：
 \begin{itemize}
@@ -149,7 +156,9 @@ float depth = __fdividef(1.0f, depthI);
 
 研发过程中面临的一项挑战是如何仅用 36 位地址空间在包含数百亿三角形、数万个网格且单网格可达数千万三角形的场景中唯一寻址每个三角形。传统可见性缓冲为网格索引与三角形索引分配固定位宽，二者只能此消彼长，无法同时满足 Zorah 这类场景的极端规模需求。因此，本文改为在可见性缓冲中直接存储全局累积三角形索引，并在解析通道中利用存储网格三角形数独占前缀和的 64 位整数数组执行二分查找，从而快速定位该三角形所属的网格。
 
-\textbf{着色与 Mipmap 计算：}确定所属网格后，加载该三角形的顶点数据并在世界空间完成着色。选择世界空间的主要原因在于需要为与近裁剪面相交的大三角形准确计算 Mipmap 层级（此类三角形无法直接在屏幕空间向相邻像素求导）。为了估算像素在纹理空间中的足迹，从相机出发分别穿过当前像素及其右侧、上方与右上方三个相邻像素发射射线，并与该三角形所在平面求交；利用所得四个世界空间交点及三角形顶点位置计算各自的重心坐标，进而插值或外推出对应的 UV 坐标（部分交点及其 UV 坐标落于三角形之外在 Mipmap 估算中完全可接受），最后依据四个采样点在纹理空间中的跨度推导出合适的 Mipmap 层级。
+\textbf{着色与 Mipmap 计算：}确定所属网格后，加载该三角形的顶点数据并在世界空间完成着色。选择世界空间的主要原因在于需要为与近裁剪面相交的大三角形准确计算 Mipmap 层级（此类三角形无法直接在屏幕空间向相邻像素求导）。为了估算像素在纹理空间中的足迹，从相机出发分别穿过当前像素及其右侧、上方与右上方三个相邻像素发射射线，并与该三角形所在平面求交（如图 4 所示）；利用所得四个世界空间交点及三角形顶点位置计算各自的重心坐标，进而插值或外推出对应的 UV 坐标（部分交点及其 UV 坐标落于三角形之外在 Mipmap 估算中完全可接受），最后依据四个采样点在纹理空间中的跨度推导出合适的 Mipmap 层级。
+
+\noindent{\CJKfamily{simsun}\zihao{5}\textbf{图 4（原图见文末外文原文第 6 页 Fig. 4）：}通过将射线与三角形平面在当前像素及三个相邻像素处求交、外推 UV 坐标并计算纹理空间跨度，从而确定合适的 Mipmap 层级。}
 
 \subsubsection{实例化}
 
@@ -175,9 +184,78 @@ float depth = __fdividef(1.0f, depthI);
 
 \subsubsection{数据集、测试配置与总体对比结果}
 
-评估选用 6 组覆盖 26.2 万至 189 亿三角形的场景（近景与全景两个视角）：\textbf{Sponza}（26.2 万三角形、103 个低密度大三角形网格，作为经典参考场景）；\textbf{Lantern}（100 万三角形摄影测量模型）及 \textbf{Lantern Instanced}（50$\times$60 共 3000 个实例、总计 30 亿三角形）；\textbf{Komainu Kobe}（由 2.84 亿三角形简化而来的 6000 万三角形石狮模型）；\textbf{Venice}（4 亿三角形、含 12 张 16k JPEG 纹理共 32 亿像素，因解压超显存而在 CUDA 路径中保留 JPEG 格式并在解析通道按需随机解码，同时提供半分辨率纹理配置以供与 Vulkan 对比）；以及最大压力测试场景 \textbf{Zorah}（总计 189 亿三角形、16 亿唯一三角形、26,170 个网格实例，压缩后索引占 13.1 GB、顶点占 8.6 GB）。为确保公平对比，部分场景还应用了 \texttt{meshoptimizer/gltfpack} [Kap26] 以优化局部性与顶点复用。
+评估选用 6 组覆盖 26.2 万至 189 亿三角形的场景（近景与全景两个视角，详见表\ref{tab:curast_datasets}）：\textbf{Sponza}（26.2 万三角形、103 个低密度大三角形网格，作为经典参考场景）；\textbf{Lantern}（100 万三角形摄影测量模型）及 \textbf{Lantern Instanced}（50$\times$60 共 3000 个实例、总计 30 亿三角形）；\textbf{Komainu Kobe}（由 2.84 亿三角形简化而来的 6000 万三角形石狮模型）；\textbf{Venice}（4 亿三角形、含 12 张 16k JPEG 纹理共 32 亿像素，因解压超显存而在 CUDA 路径中保留 JPEG 格式并在解析通道按需随机解码，同时提供半分辨率纹理配置以供与 Vulkan 对比）；以及最大压力测试场景 \textbf{Zorah}（总计 189 亿三角形、16 亿唯一三角形、26,170 个网格实例，压缩后索引占 13.1 GB、顶点占 8.6 GB）。为确保公平对比，部分场景还应用了 \texttt{meshoptimizer/gltfpack} [Kap26] 以优化局部性与顶点复用。
 
-基准测试结果表明：在低密度大三角形场景 Sponza 中，VK-ID 比 CuRast 快 7 至 13 倍；在 100 万三角形的 Lantern 场景中差距缩小至约 4 倍；而在其余高密度海量场景中，CuRast 全面领先于 Vulkan。最大加速出现在大规模实例化场景（Lantern Instanced 与 Zorah）中：在 RTX 5090 上，Lantern Instanced 近景 CuRast 仅需 9.951 ms，而 VK-ID 需 125.677 ms（提速约 12.6 倍）；Zorah 近景（136 亿可见三角形）CuRast 耗时 53.395--57.569 ms，而 VK-PIP 需 631.095--633.081 ms（提速逾 11 倍）。在未经过 Meshoptimizer 优化的非实例化高密度场景（如 Venice）中，CuRast 亦领先 VK-ID 数倍；经过 Meshoptimizer 优化后，VK-ID 性能大幅提升（常翻倍），但 CuRast 仍保持约 2 倍以上的领先优势。此外，RTX 5090 相较 RTX 4090 在可编程索引拉取（VK-PIP）上实现近两倍提速，使其在未优化网格上显著快于传统索引绘制。
+\begin{table}[htbp]
+    \centering
+    \caption{\ptheadingfont{测试数据集概览（译自原文 Table 1，各场景均包含近景与全景两个视角）}}
+    \label{tab:curast_datasets}
+    \ptmainfont{%
+    \begin{tabularx}{\linewidth}{LrrrrL}
+        \toprule
+        场景名称 & 唯一三角形 & 总三角形数 & 唯一网格 & 总网格数 & 纹理规模 \\
+        \midrule
+        Sponza & 262k & 262k & 103 & 103 & 64$\times$1k$\times$1k（67M 像素） \\
+        Lantern & 100 万 & 100 万 & 1 & 1 & 1$\times$8k（67M 像素） \\
+        Lantern Instanced & 100 万 & 30 亿 & 1 & 3,000 & 1$\times$8k（67M 像素） \\
+        Komainu Kobe & 6,000 万 & 6,000 万 & 9 & 9 & 9$\times$8k$\times$8k（604M 像素） \\
+        Venice & 4 亿 & 4 亿 & 12 & 12 & 12$\times$16k$\times$16k（3.2B 像素） \\
+        Zorah & 16 亿 & 189 亿 & 3,880 & 26,170 & 无 \\
+        \bottomrule
+    \end{tabularx}}
+\end{table}
+
+基准测试结果如表\ref{tab:curast_bench} 所示（各场景三角形密度与光栅化阶段分布参见图 5）：在低密度大三角形场景 Sponza 中，VK-ID 比 CuRast 快 7 至 13 倍；在 100 万三角形的 Lantern 场景中差距缩小至约 4 倍；而在其余高密度海量场景中，CuRast 全面领先于 Vulkan。最大加速出现在大规模实例化场景（Lantern Instanced 与 Zorah）中：在 RTX 5090 上，Lantern Instanced 近景 CuRast 仅需 9.951 ms，而 VK-ID 需 125.677 ms（提速约 12.6 倍）；Zorah 近景（136 亿可见三角形）CuRast 耗时 53.395--57.569 ms，而 VK-PIP 需 631.095--633.081 ms（提速逾 11 倍）。在未经过 Meshoptimizer 优化的非实例化高密度场景（如 Venice）中，CuRast 亦领先 VK-ID 数倍；经过 Meshoptimizer 优化后，VK-ID 性能大幅提升（常翻倍），但 CuRast 仍保持约 2 倍以上的领先优势。此外，RTX 5090 相较 RTX 4090 在可编程索引拉取（VK-PIP）上实现近两倍提速，使其在未优化网格上显著快于传统索引绘制。
+
+\begin{table}[htbp]
+    \centering
+    \caption{\ptheadingfont{三套 GPU 平台完整基准测试耗时（单位：ms，译自原文 Table 2）}}
+    \label{tab:curast_bench}
+    {\CJKfamily{simsun}\fontsize{7.5pt}{9.5pt}\selectfont
+    \setlength{\tabcolsep}{2.2pt}
+    \begin{tabular}{llrlrrrrrrrrr}
+        \toprule
+        & & & & \multicolumn{3}{c}{RTX 4070} & \multicolumn{3}{c}{RTX 4090} & \multicolumn{3}{c}{RTX 5090} \\
+        \cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+        视角 & 场景 & 可见三角 & 标记 & CuRast & VK-ID & VK-PIP & CuRast & VK-ID & VK-PIP & CuRast & VK-ID & VK-PIP \\
+        \midrule
+        \multirow{13}{*}{\rotatebox[origin=c]{90}{近景 (closeup)}}
+        & Sponza & 197.0k & & 0.580 & 0.068 & 0.071 & 0.271 & 0.040 & 0.052 & 0.251 & 0.022 & 0.025 \\
+        & Lantern & 1.0M & m & 0.460 & 0.121 & 0.140 & 0.208 & 0.056 & 0.094 & 0.162 & 0.042 & 0.049 \\
+        & Lantern Inst. & 3.1B & m & 41.351 & 241.833 & 367.267 & 17.325 & 142.001 & 282.385 & 9.951 & 125.677 & 142.147 \\
+        & Komainu Kobe & 28.7M & & 1.855 & 3.975 & 3.627 & 0.865 & 2.791 & 2.678 & 0.644 & 2.413 & 1.365 \\
+        & Komainu Kobe & 28.7M & m & 1.656 & 1.524 & 3.466 & 0.825 & 1.380 & 2.640 & 0.544 & 1.220 & 1.323 \\
+        & Venice & 399.9M & cm h & -- & -- & -- & 6.929 & $\times$ & 37.571 & 4.681 & $\times$ & 18.892 \\
+        & Venice & 399.9M & c h & -- & -- & -- & 10.126 & $\times$ & 37.763 & 7.288 & $\times$ & 19.048 \\
+        & Venice & 399.9M & j & -- & -- & -- & 10.732 & $\times$ & $\times$ & 7.692 & $\times$ & $\times$ \\
+        & Venice & 399.9M & mj & -- & -- & -- & 9.548 & $\times$ & $\times$ & 5.242 & $\times$ & $\times$ \\
+        & Venice & 399.9M & m h & -- & -- & -- & 9.570 & 19.710 & 37.575 & 5.252 & 17.106 & 18.888 \\
+        & Venice & 399.9M & h & -- & -- & -- & 10.724 & 49.616 & 37.668 & 8.051 & 42.387 & 19.333 \\
+        & Zorah & 13.6B & c & -- & -- & -- & 74.906 & $\times$ & 1778.303 & 57.569 & $\times$ & 633.081 \\
+        & Zorah & 13.6B & cm & -- & -- & -- & 69.764 & $\times$ & 1250.210 & 53.395 & $\times$ & 631.095 \\
+        \midrule
+        \multirow{13}{*}{\rotatebox[origin=c]{90}{全景 (overview)}}
+        & Sponza & 262.3k & & 0.439 & 0.042 & 0.065 & 0.224 & 0.029 & 0.052 & 0.239 & 0.018 & 0.022 \\
+        & Lantern & 1.0M & m & 0.358 & 0.113 & 0.130 & 0.157 & 0.056 & 0.094 & 0.128 & 0.042 & 0.050 \\
+        & Lantern Inst. & 3.1B & m & 36.550 & 245.304 & 367.131 & 15.516 & 141.747 & 282.331 & 9.614 & 125.680 & 142.131 \\
+        & Komainu Kobe & 60.0M & & 3.376 & 8.338 & 7.482 & 1.568 & 6.100 & 5.870 & 1.134 & 5.026 & 2.800 \\
+        & Komainu Kobe & 60.0M & m & 2.963 & 5.158 & 7.293 & 1.456 & 2.881 & 5.863 & 0.932 & 2.560 & 2.766 \\
+        & Venice & 399.9M & cm h & -- & -- & -- & 7.271 & $\times$ & 37.571 & 4.985 & $\times$ & 18.890 \\
+        & Venice & 399.9M & c h & -- & -- & -- & 9.955 & $\times$ & 37.516 & 7.258 & $\times$ & 19.018 \\
+        & Venice & 399.9M & j & -- & -- & -- & 10.948 & $\times$ & $\times$ & 7.757 & $\times$ & $\times$ \\
+        & Venice & 399.9M & mj & -- & -- & -- & 9.759 & $\times$ & $\times$ & 5.377 & $\times$ & $\times$ \\
+        & Venice & 399.9M & m h & -- & -- & -- & 9.766 & 19.690 & 37.580 & 5.380 & 17.103 & 18.882 \\
+        & Venice & 399.9M & h & -- & -- & -- & 10.946 & 49.596 & 37.595 & 7.789 & 42.344 & 19.097 \\
+        & Zorah & 18.8B & c & -- & -- & -- & 99.698 & $\times$ & 2388.751 & 76.532 & $\times$ & 873.428 \\
+        & Zorah & 18.8B & cm & -- & -- & -- & 93.043 & $\times$ & 1729.774 & 70.667 & $\times$ & 872.477 \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{2pt}
+    \raggedright 注：c 表示压缩坐标与索引缓冲；m 表示经 meshoptimizer/gltfpack [Kap26] 优化；j 表示 JPEG 压缩纹理；h 表示半分辨率纹理；-- 表示显存不足；$\times$ 表示该路径不支持该配置（如 Vulkan 索引绘制不支持压缩索引缓冲，JPEG 纹理仅支持 CUDA 路径）。}
+\end{table}
+
+\noindent{\CJKfamily{simsun}\zihao{5}\textbf{图 5（原图见文末外文原文第 10 页 Fig. 5）：}上图按像素所属三角形包围盒尺寸（像素）着色；下图按生成该片元的光栅化阶段着色。在 Zorah 场景中，绝大多数三角形均在阶段 1 完成光栅化。}
 
 \subsubsection{各阶段耗时分解}
 
@@ -201,28 +279,46 @@ float depth = __fdividef(1.0f, depthI);
     \end{tabularx}}
 \end{table}
 
-\subsubsection{微细三角形早期剔除与超采样抗锯齿}
+\subsubsection{微细三角形早期剔除}
 
 在极端稠密的场景中，大量微三角形落于相邻像素采样中心之间的缝隙而未覆盖任何采样点。如表\ref{tab:curast_cull} 所示，在阶段 1 早期剔除未与像素中心相交的三角形可使 Zorah 近景耗时从 102.5 ms 降至 74.1 ms、全景从 140.2 ms 降至 99.1 ms，对超大规模数据集收益显著，且不会对小场景造成负面影响。
 
 \begin{table}[htbp]
     \centering
-    \caption{\ptheadingfont{微三角形早期剔除与 RTX 5090 超采样耗时（单位：ms，译自原文 Table 4、5）}}
+    \caption{\ptheadingfont{未覆盖采样点的微三角形早期剔除耗时对比（译自原文 Table 4）}}
     \label{tab:curast_cull}
     \ptmainfont{%
-    \begin{tabularx}{\linewidth}{Lrrrrr}
+    \begin{tabularx}{\linewidth}{Lcrr}
         \toprule
-        场景 & 启用剔除 & 关闭剔除 & 无 SS & 2$\times$2 SS & 4$\times$4 SS \\
+        场景 & 标记 & 启用剔除 & 关闭剔除 \\
         \midrule
-        Sponza（近景） & 0.048 & 0.048 & 0.251 & 0.847 & 2.968 \\
-        Venice（全景，h） & 10.1 & 10.2 & 7.789 & 8.845 & 12.261 \\
-        Zorah（近景，c） & 74.1 & 102.5 & 57.569 & 64.913 & 84.008 \\
-        Zorah（全景，c） & 99.1 & 140.2 & — & — & — \\
+        Sponza（近景） & — & 0.048 ms & 0.048 ms \\
+        Venice（全景） & h & 10.1 ms & 10.2 ms \\
+        Zorah（近景） & c & 74.1 ms & 102.5 ms \\
+        Zorah（全景） & c & 99.1 ms & 140.2 ms \\
         \bottomrule
     \end{tabularx}}
 \end{table}
 
-在抗锯齿方面，本文通过超采样（Super Sampling）实现。如表\ref{tab:curast_cull} 右半部分所示，在 RTX 5090 上，Sponza 场景的渲染耗时几乎随采样倍数线性增长（4$\times$4 超采样由 0.251 ms 增至 2.968 ms）；而在 Venice 与 Zorah 等稠密微三角形场景中，渲染耗时的增幅远低于采样倍数（Zorah 4$\times$4 超采样仅由 57.569 ms 增至 84.008 ms）。
+\subsubsection{抗锯齿（超采样）}
+
+本文通过超采样（Super Sampling）实现抗锯齿。如表\ref{tab:curast_ss} 所示，在 RTX 5090 上，Sponza 场景的渲染耗时几乎随采样倍数线性增长（4$\times$4 超采样由 0.251 ms 增至 2.968 ms）；而在 Venice 与 Zorah 等稠密微三角形场景中，渲染耗时的增幅远低于采样倍数（Zorah 4$\times$4 超采样仅由 57.569 ms 增至 84.008 ms）。
+
+\begin{table}[htbp]
+    \centering
+    \caption{\ptheadingfont{RTX 5090 上超采样抗锯齿性能（单位：ms，译自原文 Table 5）}}
+    \label{tab:curast_ss}
+    \ptmainfont{%
+    \begin{tabularx}{\linewidth}{Lcrrr}
+        \toprule
+        场景 & 标记 & 无超采样 (No SS) & 2$\times$2 超采样 & 4$\times$4 超采样 \\
+        \midrule
+        Sponza（近景） & — & 0.251 & 0.847 & 2.968 \\
+        Venice（全景） & h & 7.789 & 8.845 & 12.261 \\
+        Zorah（近景） & c & 57.569 & 64.913 & 84.008 \\
+        \bottomrule
+    \end{tabularx}}
+\end{table}
 
 \subsection{结论与未来工作}
 
@@ -233,5 +329,47 @@ float depth = __fdividef(1.0f, depthI);
 \subsection{致谢}
 
 作者感谢以下数据集提供方：Keenan Crane 提供 Spot 模型 [CPS13]；Marko Dabrovic、Frank Meinl、Hans-Kristian Arntzen、Morgan McGuire、Crytek 与 Ludicon 提供含无损压缩纹理的 glb 格式 Sponza 模型 [DMC*26]；Gildas Sidobre 与 NRHK 提供 Komainu Kobe 图像 [Gil20]；Iconem 与威尼斯市政博物馆基金会（Fondazione Musei Civici di Venezia）提供 Venice 数据集 [ItF26]；NVIDIA 提供 Zorah 数据集 [NVI25b]。本研究获维也纳科学与技术基金（WWTF）项目 ICT22-055（大型点云的即时可视化与交互）及 ICT25-084（任意大规模三维数据集的即时可视化与编辑）资助。
+
+\subsection*{参考文献（保留原文语言）}
+
+{\normalfont\zihao{5}\setlength{\baselineskip}{14pt}\sloppy
+\begin{description}[leftmargin=4.8em, labelwidth=4.4em, itemsep=2pt, parsep=0pt]
+    \item[\normalfont\text{[BFH10]}] Brunhaver J S, Fatahalian K, Hanrahan P. Hardware implementation of micropolygon rasterization with motion and defocus blur. High Performance Graphics, 2010: 1--9.
+    \item[\normalfont\text{[BH13]}] Burns C A, Hunt W A. The Visibility Buffer: A Cache-Friendly Approach to Deferred Shading. Journal of Computer Graphics Techniques (JCGT), 2013, 2(2): 55--69.
+    \item[\normalfont\text{[BV26]}] Bene R, Valasek G. Helper-Lane Optimized Triangulation of Polygons. Short paper, 2026.
+    \item[\normalfont\text{[Cat74]}] Catmull E E. A subdivision algorithm for computer display of curved surfaces. The University of Utah, 1974.
+    \item[\normalfont\text{[CPS13]}] Crane K, Pinkall U, Schr\"oder P. Robust fairing via conformal curvature flow. ACM Transactions on Graphics (TOG), 2013, 32(4): 1--10.
+    \item[\normalfont\text{[DMC*26]}] Dabrovic M, Meinl F, Crytek, et al. Sponza. NVIDIA nvpro-samples, 2026.
+    \item[\normalfont\text{[Eva15]}] Evans A. Learning from failure: A Survey of Promising, Unconventional and Mostly Abandoned Renderers for `Dreams PS4', a Geometrically Dense, Painterly UGC Game. ACM SIGGRAPH 2015 Courses, 2015.
+    \item[\normalfont\text{[Gil20]}] Gildas Sidobre, NRHK. Komainu Kobe Ikuta-jinja. Open Heritage 3D, 2020. DOI: 10.26301/1wv3-9775.
+    \item[\normalfont\text{[GKLR13]}] G\"unther C, Kanzok T, Linsen L, Rosenthal P. A GPGPU-based Pipeline for Accelerated Rendering of Point Clouds. Journal of WSCG, 2013, 21: 153--161.
+    \item[\normalfont\text{[Hab21]}] Hable J. Visibility Buffer Rendering with Material Graphs. 2021.
+    \item[\normalfont\text{[HFEM26]}] Hahlbohm F, Franke L, Eisemann M, Magnor M. Faster-GS: Analyzing and Improving Gaussian Splatting Optimization. arXiv:2602.09999 [cs.CV], 2026.
+    \item[\normalfont\text{[ItF26]}] Iconem and the Fondazione Musei Civici di Venezia. Venice. 2026.
+    \item[\normalfont\text{[Kap26]}] Kapoulkine A. Meshoptimizer / gltfpack v1.1. Apr. 2026.
+    \item[\normalfont\text{[Kar26]}] Karis B. Nanite + Reyes. 2026.
+    \item[\normalfont\text{[KKG*26]}] Kubisch C, Knowles P, Gautron P, et al. NVIDIA RTX Mega Geometry Now Available with New Vulkan Samples. 2026.
+    \item[\normalfont\text{[KKI*18]}] Kerbl B, Kenzel M, Ivanchenko E, et al. Revisiting The Vertex Cache: Understanding and Optimizing Vertex Processing on the modern GPU. Proc. ACM Comput. Graph. Interact. Tech., 2018, 1(2). DOI: 10.1145/3233302.
+    \item[\normalfont\text{[KKLD23]}] Kerbl B, Kopanas G, Leimk\"uhler T, Drettakis G. 3D Gaussian Splatting for Real-Time Radiance Field Rendering. ACM Transactions on Graphics, 2023, 42(4).
+    \item[\normalfont\text{[KKSS18]}] Kenzel M, Kerbl B, Schmalstieg D, Steinberger M. A High-Performance Software Graphics Pipeline Architecture for the GPU. ACM Trans. Graph., 2018, 37(4). DOI: 10.1145/3197517.3201374.
+    \item[\normalfont\text{[KKT*18]}] Kenzel M, Kerbl B, Tatzgern W, et al. On-the-fly Vertex Reuse for Massively-Parallel Software Geometry Processing. Proc. ACM Comput. Graph. Interact. Tech., 2018, 1(2). DOI: 10.1145/3233303.
+    \item[\normalfont\text{[KOK*25]}] Kuth B, Oberberger M, Kawala F, et al. Real-time meshlet decompression. Computers \& Graphics, 2025, 131: 104292. DOI: 10.1016/j.cag.2025.104292.
+    \item[\normalfont\text{[KSW21]}] Karis B, Stubbe R, Wihlidal G. A Deep Dive into Nanite Virtualized Geometry. SIGGRAPH 2021 Course: Advances in Real-Time Rendering in Games, 2021.
+    \item[\normalfont\text{[KWS25]}] Kristmann E, Wimmer M, Sch\"utz M. Variable-Rate Texture Compression: Real-Time Rendering with JPEG. arXiv:2510.08166 [cs.GR], 2025.
+    \item[\normalfont\text{[LHLW10]}] Liu F, Huang M-C, Liu X-H, Wu E-H. FreePipe: a programmable parallel rendering architecture for efficient multi-fragment effects. Proc. I3D '10, 2010: 75--82. DOI: 10.1145/1730804.1730817.
+    \item[\normalfont\text{[LK11]}] Laine S, Karras T. High-performance software rasterization on GPUs. Proc. HPG '11, 2011: 79--88. DOI: 10.1145/2018323.2018337.
+    \item[\normalfont\text{[LRSF]}] Lewis N, R\"uckert D, Stamminger M, Franke L. NePO: Neural Point Octrees for Large-Scale Novel View Synthesis. Computer Graphics Forum, e70287. DOI: 10.1111/cgf.70287.
+    \item[\normalfont\text{[MCEF94]}] Molnar S, Cox M, Ellsworth D, Fuchs H. A Sorting Classification of Parallel Rendering. 1994. DOI: 10.1109/38.291528.
+    \item[\normalfont\text{[MWH18]}] Marrs A, Watson B, Healey C. View-warped Multi-view Soft Shadows for Local Area Lights. Journal of Computer Graphics Techniques (JCGT), 2018, 7(3): 1--28.
+    \item[\normalfont\text{[NVI25a]}] NVIDIA. Visualizing Next-Gen Games With RTX Neural Rendering and Unreal Engine 5. GDC 2025, 2025.
+    \item[\normalfont\text{[NVI25b]}] NVIDIA. Zorah. NVIDIA nvpro-samples, 2025.
+    \item[\normalfont\text{[Pin88]}] Pineda J. A parallel algorithm for polygon rasterization. Proc. SIGGRAPH '88, 1988: 17--20. DOI: 10.1145/54852.378457.
+    \item[\normalfont\text{[PTSO15]}] Patney A, Tzeng S, Seitz K A Jr, Owens J D. Piko: a framework for authoring programmable graphics pipelines. ACM Trans. Graph., 2015, 34(4). DOI: 10.1145/2766973.
+    \item[\normalfont\text{[RFS22]}] R\"uckert D, Franke L, Stamminger M. ADOP: Approximate differentiable one-pixel point rendering. ACM Transactions on Graphics (TOG), 2022, 41(4): 1--14.
+    \item[\normalfont\text{[SD15]}] Schied C, Dachsbacher C. Deferred attribute interpolation for memory-efficient deferred shading. Proc. HPG '15, 2015: 43--49.
+    \item[\normalfont\text{[SKW21]}] Sch\"utz M, Kerbl B, Wimmer M. Rendering Point Clouds with Compute Shaders and Vertex Order Optimization. Computer Graphics Forum, 2021, 40(4): 115--126. DOI: 10.1111/cgf.14345.
+    \item[\normalfont\text{[Web15]}] Weber T. Micropolygon Rendering on the GPU. Master's thesis, TU Wien, Jan. 2015.
+    \item[\normalfont\text{[WHG84]}] Weghorst H, Hooper G, Greenberg D P. Improved Computational Methods for Ray Tracing. ACM Trans. Graph., 1984, 3(1): 52--69. DOI: 10.1145/357332.357335.
+\end{description}}
 
 \end{TranslationNoMiniToc}

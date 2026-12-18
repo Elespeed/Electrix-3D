@@ -2,38 +2,46 @@
 
 - **中文题目**：面向 FPGA 的自适应三角形光栅化与像素写入架构设计
 - **英文题目**：Design of an Adaptive Triangle Rasterization and Pixel Write Architecture for FPGAs
-- **关联 Issue**：`Elespeed/Electrix-3D#9`（含补充评论：GPU 系统自主搭建纳入毕设正式工作量）
+- **学生与指导教师信息**：陈麒安（3230106320），23级，电子科学与技术，信息与电子工程学院；指导教师：丁勇；任务书落款日期：2026年12月19日（签名及考核表日期留空手写）
+- **关联 Issue**：`Elespeed/Electrix-3D#9`（含补充评论及终轮收口复核意见）
 - **模板与编译**：`doc/graduate/zju-isee-latex-1.0.0/main.tex`（`isee3in1.cls`，TeX Live 2025 XeLaTeX + `gbt7714-numerical` + `chapterbib`）
 
 ## 1. 正文字数统计（实际口径）
 
-统计口径：剔除 LaTeX 注释、封面/目录、`\iseepart`/`\subsection`/`\subsubsection`/`\paragraph` 标题、公式环境（`equation`/`verbatim`）、参考文献块及外文原文 PDF，分别统计纯正文汉字数、含表格正文汉字数、含中文标点正文字符数。
+统计口径：剔除 LaTeX 注释、封面/目录、各级标题、公式/代码环境、参考文献块及外文原文 PDF。
 
-| 部分 | 源文件 | 纯正文汉字数 | 含表格汉字数 | 含标点正文字符数 | 要求下限 | 判定 |
+| 部分 | 源文件 | 纯正文汉字数 | 含表格汉字数 | 含中文标点正文字符数 | 要求下限 | 判定 |
 |---|---|---:|---:|---:|---:|:---:|
-| 文献综述 | `contents/01_Review.tex` | **5,556** | 6,101 | 5,976 | ≥ 4,000 | PASS |
-| 开题报告 | `contents/02_Report.tex` | **5,017** | 5,676 | 5,446 | ≥ 4,500 | PASS |
-| 外文翻译 | `contents/03_Translate.tex` | **8,365** | 8,452 | 9,079 | ≥ 3,500 | PASS |
+| 文献综述 | `contents/01_Review.tex` | **5,558** | 6,103 | 5,978 | ≥ 4,000 | PASS |
+| 开题报告 | `contents/02_Report.tex` | **5,012** | 5,671 | 5,439 | ≥ 4,500 | PASS |
+| 外文翻译 | `contents/03_Translate.tex` | **8,816** | 9,117 | 9,599 | ≥ 3,500 | PASS |
+
+（注：外文翻译字数不含文末 34 篇原语言参考文献。）
 
 ## 2. 参考文献统计与 1:1 核验
 
-- **文献综述**（`refs/01_Review.bib`）：实际引用 **14 篇**（≥ 11 篇），全部 14 篇均已对照本地 `doc/graduate/ref_essay/` PDF 原文核验作者、题名、刊物/会议、年份、页码与结论；引用与 BibTeX 条目 1:1 对应（0 缺失、0 冗余）。
-  - 外文文献：**12 篇**（≥ 5 篇；含 1 篇国内团队英文论文 `xue2022tile`，即使扣除仍为 11 篇）。
-  - 近 5 年（2022–2026）文献：**4 篇**（`xue2022tile` 2022、`tine2023skybox` 2023、`tomas2024libra` 2024、`schutz2026curast` 2026；≥ 3 篇，不含 2021 年 `tine2021vortex`）。
-- **开题报告**（`refs/02_Report.bib`）：实际引用 **12 篇**，引用与 BibTeX 条目 1:1 对应（0 缺失、0 冗余）。
+- **文献综述**（`refs/01_Review.bib`）：实际引用 **14 篇**（≥ 11），全部对照本地 `doc/graduate/ref_essay/` PDF 原文逐条核验，1:1 对应（0 缺失、0 冗余）。外文 **12 篇**（≥ 5，扣除国内团队英文论文仍有 11 篇），近 5 年（2022–2026）**4 篇**（≥ 3，不含 2021 年 Vortex）。
+- **开题报告**（`refs/02_Report.bib`）：实际引用 **12 篇**，1:1 对应（0 缺失、0 冗余）。
 
-## 3. 外文翻译选文与版权合规
+## 3. 外文翻译许可核验与章节/图表对照清单
 
-- **首选 #11 核验结果**：`xue2022tile`（CC BY 3.0）正文实际英文词数仅约 1,450 词，忠实直译中文正文仅约 2,400–2,700 字，不满足 ≥ 3,500 字符硬要求，故未强行扩写凑字。
-- **最终选文（按 Issue #9 顺位）**：#14 `schutz2026curast` — *CuRast: Cuda-Based Software Rasterization for Billions of Triangles*（Markus Schütz, Lukas Lipp, Elias Kristmann, Michael Wimmer, TU Wien; *Computer Graphics Forum* 2026, 45(4): e70538, DOI `10.1111/cgf.70538`；本地依据作者预印本 `arXiv:2604.21749v2`，2026 年 4 月 24 日，全文 12 页忠实翻译）。
-- **版权与仓库合规**：原论文 PDF 仅保存于本地 `doc/graduate/ref_essay/`，不推入公开 Git；`contents/04_TransOriginal.tex` 使用相对路径 `\IfFileExists` 在本地编译时自动附入完整 12 页原文，公开仓库仅提交可编辑 `.tex`/`.bib` 源文件与核对清单。若导师/学院要求翻译篇目必须具备显式 CC-BY 许可，可替换为本地已核验的 #12 `tine2023skybox`（ASPLOS 2023，CC BY 4.0）。
+- **版本与权威许可证据**：
+  - 原文版本：`arXiv:2604.21749v2 [cs.GR]`（2026-04-24，共 11 页），URL：`https://arxiv.org/abs/2604.21749v2`（对应正式出版 *Computer Graphics Forum*, 2026, 45(4): e70538, DOI `10.1111/cgf.70538`）。
+  - 权威许可：`https://arxiv.org/abs/2604.21749` 页面 `<div class="abs-license">` 明确标注为 **Creative Commons Attribution-ShareAlike 4.0 International（CC BY-SA 4.0）**（`https://creativecommons.org/licenses/by-sa/4.0/`）。该许可明确允许在署名并以相同方式共享的前提下制作与公开分发衍生译文；本译文首部已附完整署名与 CC BY-SA 4.0 相同方式共享声明，原 PDF 仅留本地通过相对路径附入学校提交 PDF，不推入公开 Git。
+- **章节、图注、表格与参考文献 1:1 对照清单（对照本地 `arXiv:2604.21749v2` 11 页原文）**：
 
-## 4. 编译与版式检查
+| 原文结构 | 原文页码 | 译文对应位置（`03_Translate.tex`） | 状态 |
+|---|---|---|---|
+| Title / Authors / Affiliation / Abstract / Fig. 1 | p. 1 | 标题块、CC BY-SA 4.0 声明、摘要、图 1 完整译注 | 完整对应 |
+| 1. Introduction | p. 2 | 1 引言 | 完整对应 |
+| 2. Related Work (2.1–2.5) | pp. 2–3 | 2 相关工作（2.1–2.5） | 完整对应 |
+| 3. Preliminaries (3.1–3.2, Code, Fig. 2) | pp. 3–4 | 3 预备知识（3.1–3.2、代码段、图 2 译注） | 完整对应 |
+| 4. Method (4.1–4.6, Eq. 1–3, Code, Fig. 3–4) | pp. 4–7 | 4 方法（4.1–4.6、公式(1)–(2)/索引压缩公式、代码段、图 3–4 译注） | 完整对应 |
+| 5. Evaluation (5.1, 5.1.1, 5.1.2, 5.2, Table 1–5, Fig. 5) | pp. 7–10 | 5 实验评估（全部子节、完整 Table 1、完整 26 行 Table 2、独立 Table 3/4/5、图 5 译注） | 完整对应 |
+| 6. Conclusion and Future Work / 7. Acknowledgments | p. 10 | 6 结论与未来工作 / 7 致谢 | 完整对应 |
+| References (`[BFH10]`–`[WHG84]` 共 34 篇) | pp. 10–11 | 参考文献（保留原文语言，34 篇逐条对应） | 完整对应 |
 
-- **本地完整编译**（`D:\FPGA\Electrix-3d\doc\graduate\zju-isee-latex-1.0.0\main.pdf`）：`latexmk -xelatex` 退出码 `0`，共 **52 页**（含封面、任务要求页、目录、文献综述、开题报告、外文翻译、12 页外文原文 PDF、考核表），0 未定义引用/交叉引用、0 缺失字符、0 浮动体超页、0 表格溢出。
+## 4. 本地编译与逐页 QC 结果
 
-## 5. 事实与计划区分核查
-
-- Task 01–03 作为本毕业设计已完成的阶段性工程成果（自主搭建的 FPGA GPU 子系统基线），明确保留 Pico-GS（MIT，`07eaf6c4`）上游来源及移植修改边界；
-- Task 03 的 10/10 仿真与 XC7A200T OOC 综合数据均明确标注为既有候选报告且 OOC 不等于整机 P&R 或板测；
-- 自适应光栅化与 Span/写合并架构（B2/B3/B4）及 Task 04 LoongArch SoC 集成均明确标注为开题计划与待实施研究，未虚构任何未实测加速比、FPS 或已达成数据。
+- **最终 PDF 本地路径**：`D:\FPGA\Electrix-3d\doc\graduate\zju-isee-latex-1.0.0\main.pdf`（公开 Git 分支仅提交 `.tex`/`.bib`/清单源文件，不提交第三方 PDF 与编译生成物）。
+- **逐页 QC 项**：共 55 页（封面 p.1、指导教师要求页 p.2、目录 p.3、文献综述 pp.4–14、开题报告 pp.15–25、外文翻译 pp.26–43、外文原文 11 页 pp.44–54、考核表 p.55），逐页截图核查无乱码、无表格溢出、无双重编号、签名与考核日期留空。
