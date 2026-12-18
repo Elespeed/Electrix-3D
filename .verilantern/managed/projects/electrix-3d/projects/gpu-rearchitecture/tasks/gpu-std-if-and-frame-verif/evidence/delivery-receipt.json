@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "message_type": "DELIVERY",
+  "delivery_id": "delivery-gpu-rearchitecture-10a6b4c80f7fbf95",
+  "project_id": "gpu-rearchitecture",
+  "task_id": "gpu-std-if-and-frame-verif",
+  "reply_to": null,
+  "delivery_status": "incomplete",
+  "content_sha256": "10a6b4c80f7fbf95241926273a1ebfc9ca99992ee079053a12023232fcc123bb",
+  "objective_facts": {
+    "origin": "engine_derived",
+    "git": {
+      "branch": "gpu-rearchitecture/task03-gpu-std-if-and-frame-verif",
+      "candidate_commit": "0c816ffdb449a7cc46e8393881bc82e0487ea98f",
+      "source_clean": true,
+      "clean": false,
+      "frozen_source_commit": "0c816ffdb449a7cc46e8393881bc82e0487ea98f",
+      "frozen_source_binding": "ancestor_only"
+    },
+    "publication": {
+      "status": null,
+      "branch": null,
+      "remote": null,
+      "remote_url_sha256": null,
+      "local_sha": null,
+      "frozen_source_commit": null,
+      "task_id": null,
+      "reason": null,
+      "remote_sha": null,
+      "recorded_remote_sha": null,
+      "claimed_publication_verified": null,
+      "publication_verified": false,
+      "publication_provenance": null
+    },
+    "project": {
+      "project_id": "gpu-rearchitecture",
+      "status": "pending_acceptance",
+      "healthy": true,
+      "total_tasks": 3,
+      "execution_counts": {
+        "pending_acceptance": 1,
+        "planned": 2
+      },
+      "acceptance_counts": {
+        "pending": 1,
+        "unknown": 2
+      },
+      "integration_counts": {
+        "unknown": 3
+      },
+      "nodes": {
+        "total": 5,
+        "completed": 0,
+        "pending": 5,
+        "running": 0,
+        "blocked": 0,
+        "stale": 0,
+        "other": 0
+      }
+    },
+    "tasks": [
+      {
+        "project_id": "gpu-rearchitecture",
+        "task_id": "gpu-std-if-and-frame-verif",
+        "execution": {
+          "status": "planned",
+          "source": "state.json",
+          "binding": "unbound",
+          "reason": "Task 03 plan and architecture frozen; addressing Round 1 review findings"
+        },
+        "acceptance": {
+          "verdict": "unknown",
+          "gate_ids": []
+        },
+        "integration": {
+          "status": "unknown"
+        },
+        "resources": {
+          "status": "unrecorded"
+        },
+        "healthy": true,
+        "nodes": {
+          "completed": 0,
+          "total": 0
+        },
+        "remaining_count": 0,
+        "review": {
+          "verdict": "approve_with_limitations",
+          "reviewer": "codex/gpt-6.2-sol:medium",
+          "review_round": 4,
+          "open_blocking_count": 0,
+          "history_status": "complete",
+          "open_findings_count": 0,
+          "resolved_findings_count": 0,
+          "limitations": [
+            "Vivado 2020.2 timing and bus_skew are OOC synthesis estimates without HD.CLK_SRC, board I/O, or full-SoC P&R (deferred to Task 04).",
+            "gpu_wait_seq retains a documented 2^32 sequence wraparound edge case when EXEC_ERR_SEQ is not overwritten."
+          ]
+        },
+        "verification_runs": [],
+        "limitations": []
+      }
+    ],
+    "budget": {
+      "project_usage": {
+        "calls": "unknown",
+        "retries": "unknown",
+        "elapsed_seconds": "unknown",
+        "active_reservations": 0,
+        "total_tokens": "unknown",
+        "token_completeness": "unknown",
+        "cost_usd": "unknown",
+        "cost_completeness": "unknown"
+      },
+      "project_limits": {},
+      "exhausted": false,
+      "violations": [],
+      "task_usage": {
+        "calls": "unknown",
+        "retries": "unknown",
+        "elapsed_seconds": "unknown",
+        "active_reservations": 0,
+        "total_tokens": "unknown",
+        "token_completeness": "unknown",
+        "cost_usd": "unknown",
+        "cost_completeness": "unknown"
+      },
+      "task_limits": {}
+    },
+    "preserved_pending_acceptance": [
+      {
+        "project_id": "engineering-foundation",
+        "task_id": "baseline-audit",
+        "status": "pending_acceptance",
+        "read_only": true
+      },
+      {
+        "project_id": "engineering-foundation",
+        "task_id": "baseline-consolidation",
+        "status": "pending_acceptance",
+        "read_only": true
+      },
+      {
+        "project_id": "engineering-foundation",
+        "task_id": "foundation-closeout",
+        "status": "pending_acceptance",
+        "read_only": true
+      },
+      {
+        "project_id": "engineering-foundation",
+        "task_id": "verilantern-integration",
+        "status": "pending_acceptance",
+        "read_only": true
+      }
+    ]
+  }
+}

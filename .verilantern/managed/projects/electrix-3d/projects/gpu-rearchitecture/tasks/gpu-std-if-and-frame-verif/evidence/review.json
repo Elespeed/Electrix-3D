@@ -4,21 +4,24 @@
   "task_id": "gpu-std-if-and-frame-verif",
   "protocol": "review_history_v1",
   "reviewer": "codex/gpt-6.2-sol:medium",
-  "verdict": "fail",
+  "verdict": "approve_with_limitations",
   "findings": [],
   "open_findings": [],
   "resolved_findings": [],
   "open_blocking_count": 0,
-  "limitations": [],
+  "limitations": [
+    "Vivado 2020.2 timing and bus_skew are OOC synthesis estimates without HD.CLK_SRC, board I/O, or full-SoC P&R (deferred to Task 04).",
+    "gpu_wait_seq retains a documented 2^32 sequence wraparound edge case when EXEC_ERR_SEQ is not overwritten."
+  ],
   "evidence_sha256": {
-    "evidence/verification-and-ooc-report.md": "502e89d9c46bf817fb1a9ecf3b5c59a08fe4bdffdb0002c09760d527614d2b28"
+    "evidence/verification-and-ooc-report.md": "da6d095686009722a6e40bd8095430921365a8423e424715ad24afe345000119"
   },
-  "summary": "Round 3 independent review of a4b0a810: fail. Finding #2 closed (all 3 Gray bus_skew MET); only remaining blocker is git_sha=unknown in vivado_ooc.log due to WSL worktree gitdir under Windows Vivado.",
+  "summary": "Round 4 independent review of 0c816ff: PASS (0 blocking findings). All 3 findings closed; 10/10 VL targets PASS; Vivado OOC VIVADO_EXIT=0 with 3/3 Gray bus_skew MET and full git_sha binding.",
   "git": {
-    "head_commit": "a4b0a810194236db45a2da4884d080bad8f44c6c",
-    "candidate_commit": "a4b0a810194236db45a2da4884d080bad8f44c6c",
-    "candidate_tree": "f07800240d612da5732b14bbf3c76eecb484ce29",
-    "source_snapshot_sha256": "8c061ff9f381eff68433537b80ab8a9646729237edb3f56d5348fd6880d8b88f",
+    "head_commit": "0c816ffdb449a7cc46e8393881bc82e0487ea98f",
+    "candidate_commit": "0c816ffdb449a7cc46e8393881bc82e0487ea98f",
+    "candidate_tree": "2e377a3c05759363f3ebd14786c4a6e3bed12379",
+    "source_snapshot_sha256": "d7910294498d8fb28138fbd8f9fdf0d8eea2b65cf51f17d358298e7397df0c59",
     "branch": "gpu-rearchitecture/task03-gpu-std-if-and-frame-verif",
     "clean": true,
     "source_clean": true,
@@ -27,10 +30,10 @@
     "dirty_delivery_paths": [],
     "status_ok": true
   },
-  "recorded_at": "2026-12-18T14:20:20.830095+00:00",
+  "recorded_at": "2026-12-18T14:27:40.536030+00:00",
   "authoritative_source": "evidence/review-history.jsonl",
   "history_status": "complete",
-  "event_count": 3,
-  "latest_event_id": "rev-cda0146fe3f44840ba59ecb5f235dcdf",
-  "review_round": 3
+  "event_count": 4,
+  "latest_event_id": "rev-2411a2762ff74667a5f546c3415e1e8a",
+  "review_round": 4
 }
