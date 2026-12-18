@@ -92,9 +92,9 @@
     \item \textbf{本人自主设计/集成的 GPU 子系统}：独立设计与实现了 CPU 无关的 AXI4-Lite 从机与寄存器 ABI（含原子快照、序列号退休、错误状态与中断）、16 项命令 FIFO、320$\times$240 密集 4,800 Tile 物理映射的双页 RGB565 + 单页 Z16 + 72 KiB 纹理/调色板 BRAM 显存后端、50 MHz / 25 MHz 双时钟 640$\times$480 RGB332 无撕裂显示扫描模块，以及包含独立参考模型的自动化帧级对比验证平台。
 \end{itemize}
 
-依据 Task 03 既有验证与综合报告（注：以下数据来自本项目既有候选验证与综合报告，本次开题文档阶段未独立重跑远端仿真或综合；且综合数据为单子系统 OOC 综合估算，不等同于整机布局布线或板级实测，绝不作为本课题后续自适应优化算法的新增成果）：
+依据 Task 03 阶段冻结的验证与综合报告，现有自主 GPU 子系统基线已取得如下阶段性工程结果。需要说明的是，以下数据均为基线子系统在独立 OOC（Out-of-Context）综合与仿真回归下的评估结果，不等同于整机布局布线或板级实测，且仅反映既有基线能力，不作为后续自适应光栅化优化算法的新增性能成果：
 \begin{itemize}
-    \item \textbf{功能验证基线}：10/10 项 VeriLantern/Verilator 仿真回归目标全部通过（覆盖 AXI 协议边界、VRAM 197,602 项地址/冲突校验、6 项核心单元测试及同步/异步双时钟全链路帧对比）；完整 320$\times$240 双帧场景下，76,800 个 RGB565 颜色像素、76,800 个 Z16 深度值以及 307,200 个 640$\times$480 RGB332 扫描输出像素均与独立软件参考模型实现零差异，正常扫描欠载计数为 0。
+    \item \textbf{功能验证基线}：10/10 项 Verilator 自动化仿真回归目标全部通过（覆盖 AXI 协议边界、VRAM 197,602 项地址/冲突校验、6 项核心单元测试及同步/异步双时钟全链路帧对比）；完整 320$\times$240 双帧场景下，76,800 个 RGB565 颜色像素、76,800 个 Z16 深度值以及 307,200 个 640$\times$480 RGB332 扫描输出像素均与独立软件参考模型实现零差异，正常扫描欠载计数为 0。
     \item \textbf{资源与时序基线}：在 Vivado 2020.2 针对目标器件 \texttt{xc7a200tfbg676-1} 的独立 OOC 综合中，\texttt{gpu\_subsystem\_top} 消耗 22,272 个 LUT（16.55\%）、13,913 个 FF（5.17\%）、146.0 块 BRAM36 当量（40.00\%，含 142 块 RAMB36E1 与 8 块 RAMB18E1，为后续 SoC 留出 219.0 块 BRAM36 余量）及 18 个 DSP48E1（2.43\%）；50 MHz 核心时钟最差负裕量（WNS）为 +2.135 ns，25 MHz 像素时钟 WNS 为 +32.934 ns，全部 372 处跨时钟域端点均通过 CDC 约束核查。
 \end{itemize}
 
@@ -114,16 +114,16 @@
 
 \subsubsection{进度安排}
 
-结合本课题已完成的 GPU 子系统基线搭建成果与后续算法创新、消融实验及 SoC 集成任务，拟定如下按相对周序划分的研究进度计划（注：表\ref{tab:plan} 中相对周序与起止节点待对照学校及学院 2026--2027 学年毕业设计正式校历进一步确认调整）。
+结合本课题已完成的 GPU 子系统基线搭建成果与后续算法创新、消融实验及 SoC 集成任务，按照 2026--2027 学年毕业设计 16 周研究周期（2026 年 12 月至 2027 年 5 月）拟定如下阶段进度安排，详见表\ref{tab:plan}。
 
 \begin{table}[htbp]
     \centering
-    \caption{\ptheadingfont{毕业设计研究进度安排（相对周序，待按校历确认）}}
+    \caption{\ptheadingfont{毕业设计研究进度安排}}
     \label{tab:plan}
     \ptmainfont{%
     \begin{tabularx}{\linewidth}{lLL}
         \toprule
-        阶段（相对周序） & 主要工作内容 & 阶段性产出 \\
+        阶段周期 & 主要工作内容 & 阶段性产出 \\
         \midrule
         第 1--2 周 & 完成文献精读、开题三合一定稿与开题答辩；构建 B0--B4 独立 Python 数学与周期参考模型，开展几何分类阈值预实验 & 开题三合一材料、数学参考模型与候选阈值分析 \\
         \addlinespace[3pt]
@@ -142,7 +142,7 @@
 
 \subsubsection{预期目标}
 
-本课题拟在毕业设计结束时形成涵盖完整 GPU 硬件系统、优化光栅/写入核心与严谨实验评估的综合性成果，具体预期目标如下（注：以下性能与资源量化目标均为开题阶段的预期设计目标，具体阈值与最终指标待预实验与实测确定，不代表当前已达成结果）：
+本课题拟在毕业设计结束时形成涵盖完整 GPU 硬件系统、优化光栅/写入核心与严谨实验评估的综合性成果。以下性能与资源指标均为开题阶段拟定的预期设计目标，具体分类阈值与实测增益以预实验及消融评估结果为准：
 
 \begin{enumerate}
     \item \textbf{完整可运行的 FPGA GPU 子系统与 SoC 集成工程}：在现有 Task 01--03 自主搭建并冻结的 GPU 子系统基础上，完成向嵌入式 LoongArch SoC 的总线集成与综合验证（并在具备开发板条件时完成上板功能展示），清晰归档开源复用、移植修改与自主设计模块边界。
@@ -157,7 +157,7 @@
 \bibliographystyle{gbt7714-numerical}
 \phantomsection
 \subsection{参考文献}
-{\normalfont\CJKfamily{simsun}\zihao{5}\setlength{\baselineskip}{14pt}
+{\normalfont\CJKfamily{simsun}\zihao{5}\setlength{\baselineskip}{14pt}\hyphenpenalty=10000\exhyphenpenalty=10000\sloppy
 \renewcommand{\refname}{\vspace{-\baselineskip}}
 \bibliography{refs/02_Report}}
 }

@@ -5,7 +5,7 @@
 \newcommand{\StudentName}{陈麒安}
 \newcommand{\StudentID}{3230106320}
 \newcommand{\Supervisor}{丁勇}
-\newcommand{\Grade}{23级}
+\newcommand{\Grade}{2023级}
 \newcommand{\Major}{电子科学与技术}
 \newcommand{\College}{信息与电子工程学院}
 \newcommand{\ProjectName}{面向 FPGA 的自适应三角形光栅化与像素写入架构设计}
@@ -24,6 +24,8 @@
   \addtocontents{toc}{\protect\setcounter{tocdepth}{3}}%
 }
 \begin{document}
+% 学院规范：公式编号采用 (章-序号) 连字符形式，如 (1-1)、(4-1)
+\renewcommand{\theequation}{\arabic{subsection}-\arabic{equation}}
 % 封面
 \hypersetup{pageanchor=false}
 \makecover
