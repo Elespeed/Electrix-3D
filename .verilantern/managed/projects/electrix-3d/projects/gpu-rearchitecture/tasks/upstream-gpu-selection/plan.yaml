@@ -1,0 +1,30 @@
+schema_version: 1
+task_id: upstream-gpu-selection
+project_id: gpu-rearchitecture
+verification_mode: fast
+nodes:
+  - id: upstream-audit
+    title: 开源 GPU 候选固定版本、许可证与 RTL 实装审计
+    depends_on: []
+    outputs:
+      - research/upstream-gpu-selection.md
+  - id: native-poc
+    title: 主候选原生 Verilator 最小验证与 XC7A200T Vivado 综合 PoC
+    depends_on: [upstream-audit]
+    outputs:
+      - evidence/native-poc-report.md
+  - id: soc-bram-audit
+    title: 当前 main SoC 解耦边界与 XC7A200T BRAM/带宽审计
+    depends_on: []
+    outputs:
+      - research/soc-bram-audit.md
+  - id: arch-and-dag
+    title: 新 GPU & SoC 解耦架构草案与后续 Task DAG
+    depends_on: [upstream-audit, native-poc, soc-bram-audit]
+    outputs:
+      - spec/gpu-soc-boundary-and-dag.md
+  - id: independent-review
+    title: 独立关键审核与候选分支交付
+    depends_on: [arch-and-dag]
+    outputs:
+      - evidence/review-history.jsonl

@@ -1,0 +1,23 @@
+schema_version: 1
+kind: documentation-task
+id: upstream-gpu-selection
+project_id: gpu-rearchitecture
+title: Task 01 — Open-source GPU Baseline Selection & SoC/BRAM Feasibility
+depends_on: []
+prompt: prompt.md
+state: state.json
+objectives:
+- Audit open-source GPU candidates (pico-gs, RasterIX, plus selective auxiliary candidates)
+  on commit SHA, license, RTL completeness, reference model, and Artix-7 porting risk
+- Execute native minimal PoC verification on 1-2 top candidates in an isolated directory
+  with real tool logs and outputs
+- Audit current main LoongArch SoC and XC7A200T BRAM/memory/bandwidth budget and propose
+  decoupled GPU-SoC boundary and follow-up Task DAG
+exit_criteria:
+- Upstream candidate comparison matrix with pinned SHAs, license audit, primary/backup
+  choice and rationale
+- Native PoC reproduction report with real commands, tool versions, logs, and honest
+  PASS/FAIL/BLOCKED status
+- SoC & BRAM hierarchical audit separating measured vs estimated numbers, plus decoupled
+  architecture draft and follow-up DAG
+- 'Candidate branch pushed and structured delivery posted to Issue #6'

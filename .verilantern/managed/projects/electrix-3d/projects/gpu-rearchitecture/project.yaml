@@ -1,0 +1,9 @@
+schema_version: 1
+kind: documentation-project
+id: gpu-rearchitecture
+title: GPU Rearchitecture
+parent_id: electrix-3d
+scope: Fixed-function 3D GPU rearchitecture with Z-buffer, projection, rasterization,
+  textures, and SoC decoupling
+tasks:
+- tasks/upstream-gpu-selection/task.yaml

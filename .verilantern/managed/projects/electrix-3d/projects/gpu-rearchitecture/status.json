@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "project_id": "gpu-rearchitecture",
+  "parent_id": "electrix-3d",
+  "task_states": [
+    "tasks/upstream-gpu-selection/state.json"
+  ],
+  "status": "pending_acceptance",
+  "healthy": true,
+  "source_fingerprint": "ccdf0c7d7a385abd5d7309e437050d8509bd847ab35dfce5939cd4ec5d513ccc",
+  "summary": {
+    "total_tasks": 1,
+    "direct_tasks": 1,
+    "descendant_projects": 0,
+    "execution_counts": {
+      "pending_acceptance": 1
+    },
+    "acceptance_counts": {
+      "pending": 1
+    },
+    "integration_counts": {
+      "unknown": 1
+    },
+    "resource_counts": {
+      "unrecorded": 1
+    },
+    "nodes": {
+      "total": 5,
+      "completed": 0,
+      "pending": 5,
+      "running": 0,
+      "blocked": 0,
+      "stale": 0,
+      "other": 0
+    },
+    "blocked_reasons": [],
+    "remaining_items": [],
+    "evidence_index": [],
+    "tasks": {
+      "upstream-gpu-selection": {
+        "title": "Task 01 — Open-source GPU Baseline Selection & SoC/BRAM Feasibility",
+        "status": "pending_acceptance",
+        "depends_on": [],
+        "execution": {
+          "status": "pending_acceptance",
+          "source": "state.json",
+          "binding": "unbound_history"
+        },
+        "acceptance": {
+          "verdict": "pending",
+          "gate_ids": []
+        },
+        "integration": {
+          "status": "unknown"
+        },
+        "resources": {
+          "status": "unrecorded"
+        },
+        "nodes": {
+          "total": 5,
+          "completed": 0,
+          "completed_ids": [],
+          "incomplete_ids": [
+            "arch-and-dag",
+            "independent-review",
+            "native-poc",
+            "soc-bram-audit",
+            "upstream-audit"
+          ]
+        },
+        "blockers": [],
+        "remaining": [],
+        "evidence": [],
+        "updated_at": "2026-12-18",
+        "healthy": true
+      }
+    },
+    "children": {}
+  },
+  "issues": []
+}

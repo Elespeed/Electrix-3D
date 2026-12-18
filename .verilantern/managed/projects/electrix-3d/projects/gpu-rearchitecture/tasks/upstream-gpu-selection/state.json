@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "task_id": "upstream-gpu-selection",
+  "revision": 3,
+  "status": "pending_acceptance",
+  "nodes": {},
+  "last_op_id": "81334a54136f404eb3c9eb2398f3494d",
+  "updated_at": "2026-12-18",
+  "base_commit": "b14fed9c46fa411a16c1b7d689973288e4b24e86",
+  "started_upstream_fingerprints": {},
+  "review_protocol": "review_history_v1"
+}
